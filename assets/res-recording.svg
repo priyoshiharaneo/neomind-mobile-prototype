@@ -1,0 +1,59 @@
+<svg width="112" height="112" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+<g id="Student">
+
+<g id="study-plan" clip-path="url(#clip0_0_1)">
+
+<g id="area-pill-2">
+
+<g id="Frame 5076">
+<g id="container">
+<g id="Frame 136">
+<foreignObject x="0" y="0" width="112" height="112"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_1_0_1_clip_path);height:100%;width:100%"></div></foreignObject><g id="Frame 141" filter="url(#filter1_d_0_1)" data-figma-bg-blur-radius="4">
+<rect x="16" y="12" width="80" height="80" rx="40" fill="white" fill-opacity="0.4" shape-rendering="crispEdges"/>
+<g id="Group 4629">
+<g id="Group 544238">
+<path id="Vector 1497" d="M80.4233 68.2094L71.2133 38.0902C71.0643 37.6029 70.5907 37.2899 70.084 37.3437L29.6264 41.6423C28.9881 41.7101 28.5549 42.3237 28.7047 42.9479L36.1752 74.0747C36.3017 74.6017 36.8042 74.9492 37.3419 74.8816L79.5391 69.5754C80.1938 69.493 80.6162 68.8404 80.4233 68.2094Z" fill="#CB9DFF"/>
+<g id="Group 4640">
+<path id="Vector 1440" d="M85.2391 59.4173L77.3192 30.7077C77.176 30.1886 76.678 29.8496 76.1426 29.9069L36.0612 34.1923C35.3965 34.2634 34.9485 34.9064 35.1122 35.5545L42.54 64.9744C42.6757 65.5118 43.1902 65.8641 43.7403 65.7964L84.3137 60.8008C84.9798 60.7188 85.4176 60.0643 85.2391 59.4173Z" fill="white" stroke-width="0.533333" stroke="#DAE8F8"/>
+<path id="Vector 1466" d="M77.4415 30.2662L76.6557 27.3196C76.5886 27.0678 76.3488 26.9017 76.0894 26.9275L34.3612 31.0744C34.035 31.1068 33.8156 31.4238 33.9 31.7405L34.6858 34.6871C34.7529 34.9389 34.9927 35.1049 35.2521 35.0792L76.9803 30.9323C77.3065 30.8999 77.526 30.5829 77.4415 30.2662Z" fill="#A361EB"/>
+<path id="Ellipse 797" d="M70.9954 28.614C71.3449 28.4276 71.848 28.606 72.1189 29.011C72.3916 29.4177 72.3249 29.8968 71.9704 30.0814C71.6141 30.2677 71.111 30.0893 70.8452 29.6843C70.5777 29.2777 70.646 28.802 70.9954 28.6156" fill="white"/>
+<path id="Ellipse 798" d="M74.204 28.2935C74.5485 28.1098 75.0444 28.2856 75.3116 28.6849C75.5803 29.0858 75.5146 29.5581 75.1651 29.7401C74.8139 29.9237 74.318 29.7478 74.0559 29.3486C73.7922 28.9478 73.8595 28.4788 74.204 28.2951" fill="white"/>
+</g>
+<path id="Vector 1496" d="M58.007 53.2585L54.2217 40.5777C54.1013 40.1744 54.475 39.7978 54.8792 39.915L67.9385 43.7003C68.3318 43.8142 68.454 44.3112 68.1586 44.5946L58.8845 53.4901C58.5975 53.7655 58.1208 53.6396 58.007 53.2585Z" fill="#A361EB"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="-24" y="-64" width="398" height="248" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="8"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<filter id="filter1_d_0_1" x="0" y="0" width="112" height="112" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="8"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<clipPath id="bgblur_1_0_1_clip_path" transform="translate(0 0)"><rect x="16" y="12" width="80" height="80" rx="40"/>
+</clipPath><clipPath id="clip0_0_1">
+<rect width="390" height="844" fill="white" transform="translate(-24 -579)"/>
+</clipPath>
+</defs>
+</svg>

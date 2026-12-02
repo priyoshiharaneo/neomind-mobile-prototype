@@ -1,0 +1,48 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+<g id="Student">
+
+<g id="study-plan">
+
+<g id="container">
+<g id="Group 544233">
+<g id="container_2">
+<g id="unit">
+<g id="Group">
+<circle id="Ellipse 805" cx="32" cy="32" r="24" fill="#1DB1BD"/>
+<g id="Ellipse 806">
+<ellipse cx="32" cy="30" rx="24" ry="22" fill="#3ECED8"/>
+<mask id="stroke0_0_1" fill="white">
+<path d="M56 30C56 42.1503 45.2548 52 32 52C18.7452 52 8 42.1503 8 30C8 17.8497 18.7452 8 32 8C45.2548 8 56 17.8497 56 30Z"/>
+</mask>
+<ellipse cx="32" cy="30" rx="24" ry="22" stroke-width="4" stroke="#3ECED8" mask="url(#stroke0_0_1)"/>
+</g>
+<g id="Mask group">
+<mask id="mask0_0_1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="8" y="8" width="48" height="44">
+<g id="Ellipse 807">
+<ellipse cx="32" cy="30" rx="24" ry="22" fill="#AFF0F2"/>
+<mask id="stroke1_0_1" fill="white">
+<path d="M56 30C56 42.1503 45.2548 52 32 52C18.7452 52 8 42.1503 8 30C8 17.8497 18.7452 8 32 8C45.2548 8 56 17.8497 56 30Z"/>
+</mask>
+<ellipse cx="32" cy="30" rx="24" ry="22" stroke-width="4" stroke="#3ECED8" mask="url(#stroke1_0_1)"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_1)">
+<rect id="Rectangle 113343" opacity="0.4" x="19.3788" y="7" width="52.4534" height="10.8686" transform="rotate(38.722 19.3788 7)" fill="#77E3E9"/>
+<rect id="Rectangle 113344" opacity="0.4" x="24.0151" y="1.70117" width="52.4534" height="3.79343" transform="rotate(38.722 24.0151 1.70117)" fill="#77E3E9"/>
+</g>
+</g>
+
+</g>
+<circle id="Ellipse 806_2" cx="32" cy="32" r="30" stroke-width="4" stroke="#AFF0F2"/>
+<mask id="stroke2_0_1" fill="white">
+<path d="M56 30C56 42.1503 45.2548 52 32 52C18.7452 52 8 42.1503 8 30C8 17.8497 18.7452 8 32 8C45.2548 8 56 17.8497 56 30Z"/>
+</mask>
+<ellipse id="Ellipse 807_2" cx="32" cy="30" rx="24" ry="22" stroke-width="4" stroke="#3ECED8" mask="url(#stroke2_0_1)"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

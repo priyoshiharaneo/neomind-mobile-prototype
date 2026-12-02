@@ -1,0 +1,12 @@
+<svg width="25.9782" height="30" viewBox="0 0 25.9782 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cube">
+<path id="Top left" d="M12.9891 0L0 7.5L12.9891 15V0Z" fill="#D4F8F9"/>
+<path id="Top right" d="M12.9891 0L25.9782 7.5L12.9891 15V0Z" fill="#AFF0F2"/>
+<path id="Left" d="M0 7.5L12.9891 15V30L0 22.5V7.5Z" fill="#3ECED8"/>
+<path id="Right upper" d="M25.9782 7.5L12.9891 15L25.9782 22.5V7.5Z" fill="#1DB1BD"/>
+<path id="Right lower" d="M12.9891 15V30L25.9782 22.5L12.9891 15Z" fill="#1B8E9F"/>
+<path id="Inner top" d="M12.9891 7.5L19.4837 11.25L12.9891 15L6.49455 11.25L12.9891 7.5Z" fill="#E8FCFD"/>
+<path id="Inner left" d="M6.49455 11.25L12.9891 15V22.5L6.49455 18.75V11.25Z" fill="#77E3E9"/>
+<path id="Inner right" d="M19.4837 11.25L12.9891 15V22.5L19.4837 18.75V11.25Z" fill="#2AC0CB"/>
+</g>
+</svg>
