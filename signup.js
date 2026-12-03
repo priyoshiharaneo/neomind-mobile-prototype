@@ -1,5 +1,5 @@
 /* Welcome + login, then sign up, first 4 screens (Figma Mobile > Parent 1220:84368):
-   Welcome (298:13458, tap) -> Login (298:13481; any login button or Get started) -> Who's signing up? -> Create your {role} account
+   Welcome (298:13458, tap) -> Create your account (298:13481, texts from 1245:98965; any sign-up button) -> Who's signing up? -> Create your {role} account
    -> Enter your code -> Your {role} profile. A student goes from Who's signing up? straight into the semantic search (+ New) flow.
    The prototype opens on Welcome. ?app in the URL skips it and opens the study plan.
    Typing never re-renders the screen (that would drop the focus); inputs only enable or disable the buttons.
@@ -123,18 +123,18 @@ function suWelcome() {
 function suLogin() {
   const u = S.su;
   const soc = (img, label) =>
-    `<button class="su-soc" data-a="suStart" aria-label="Login with ${label}"><img src="${A(img)}" alt="" width="24" height="24"></button>`;
+    `<button class="su-soc" data-a="suStart" aria-label="Sign up with ${label}"><img src="${A(img)}" alt="" width="24" height="24"></button>`;
   return `<div class="wl login">${suGlow()}${statusBar()}${suBrand()}<div class="wl-sheet">
-    <h1 class="su-h">Login to your account</h1>
+    <h1 class="su-h">Create your account</h1>
     <div class="su-socs">
-      <button class="su-soc su-google" data-a="suStart"><img src="${A('su-google-color.svg')}" alt="" width="24" height="24">Login with Google</button>
+      <button class="su-soc su-google" data-a="suStart"><img src="${A('su-google-color.svg')}" alt="" width="24" height="24">Sign up with Google</button>
       <div class="su-row3">${soc('su-apple-logo.svg', 'Apple')}${soc('su-microsoft-logo.svg', 'Microsoft')}${soc('su-discord-logo.svg', 'Discord')}</div>
     </div>
     <div class="su-or"><span>Or continue with</span></div>
     <label class="su-field"><span>Email</span><input id="su-lemail" type="email" inputmode="email" autocomplete="email" placeholder="email@example.com" value="${esc(u.lEmail)}"></label>
     <label class="su-field"><span>Password</span><span class="su-pass"><input id="su-lpass" type="${u.lShow ? 'text' : 'password'}" autocomplete="current-password" placeholder="password" value="${esc(u.lPass)}"><button type="button" data-a="suLEye" aria-label="${u.lShow ? 'Hide password' : 'Show password'}">${ic(u.lShow ? 'eye' : 'eyeoff', 16, '#0A0A0A', 1.8)}</button></span></label>
-    <button class="su-btn" id="su-login" data-a="suStart">Login</button>
-    <p class="su-foot">Don't have an account? <button class="su-link" data-a="suStart">Get started</button></p>
+    <button class="su-btn" id="su-login" data-a="suStart">Create account</button>
+    <p class="su-foot">Already have an account? <button class="su-link" data-a="suLoginApp">Login</button></p>
   </div></div>`;
 }
 
@@ -423,6 +423,8 @@ Object.assign(ACT, {
     suSet({ step: 'login' });
   },
   suStart: () => suSet({ step: 'who' }),
+  // "Already have an account? Login" goes straight into the app
+  suLoginApp: () => set({ scr: S.role === 'parent' ? 'phome' : 'plan', pop: null }),
   suLEye: () => {
     suSet({ lShow: !S.su.lShow });
     suFocus('#su-lpass');

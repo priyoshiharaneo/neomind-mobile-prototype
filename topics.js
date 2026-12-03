@@ -1028,25 +1028,34 @@ const QB = {
 /* Lesson names, descriptions and session goals copied from the lesson-by-lesson branch (index.html). */
 const NAMED = {
   '6.SP.B.5': [
-    'Count observations in data sets',
-    'Compare data sets by sample size',
-    'Identify data attributes and types',
-    'Units of measurement and data interpretation',
-    'Data summaries and distribution patterns',
-    'Interpret measures and compare data',
-    'Choose measures by distribution shape',
-    'Choose measures and compare data sets',
-    'Review data summaries and distribution shapes',
+    'Count and Report Data Observations',
+    'Sample Size and Comparing Data Sets',
+    'Data Attributes and Types',
+    'Units of Measurement and Data Interpretation',
+    'Data Summaries and Distribution Patterns',
+    'Interpret and Compare Data Distributions',
+    'Choosing Center and Spread by Distribution Shape',
+    'Choosing Statistical Measures and Comparing Data Sets',
+    'Review Data Summaries, Distribution Shapes, and Measures',
   ],
   'F-TF.A.4': [
-    'Symmetry of sine and cosine',
-    'Periods of trigonometric functions',
-    'Trigonometric symmetry and periodicity',
+    'Unit Circle Symmetry: Even Cosine and Odd Sine',
+    'Periods of Sine, Cosine, and Tangent',
+    'Simplifying Trigonometric Expressions with Symmetry and Periodicity',
   ],
   '8.G.C.9': [
-    'Volume of cylinders, cones, and spheres',
-    'Real-world volume problems',
-    'Review volume of cylinders, cones, and spheres',
+    'Volumes of Cylinders, Cones, and Spheres',
+    'Real-World Volume and Comparing Shapes',
+    'Review: Volumes of Cylinders, Cones, and Spheres',
+  ],
+  // Prototype placeholders written in the student_title style: 6.G.A.1 is not in the curriculum export yet; replace with the real titles.
+  '6.G.A.1': [
+    'Area of Right Triangles',
+    'Area of Any Triangle',
+    'Area of Parallelograms and Trapezoids',
+    'Composing and Decomposing Polygons',
+    'Real-World Area Problems',
+    'Review: Area of Triangles and Other Polygons',
   ],
 };
 const NAMED_DESC = {
@@ -1070,6 +1079,15 @@ const NAMED_DESC = {
     'Understand and apply volume formulas for cylinders, cones, and spheres, and explain why a cone and cylinder with the same radius and height have a 1:3 volume relationship.',
     'Connect volume formulas to real-world questions about capacity, packing, and filling, and see how changing dimensions affects the volumes of cylinders, cones, and spheres.',
     'Review volume formulas for cylinders, cones, and spheres, including cone-cylinder relationships, scaling effects, and multi-step real-world problems about capacity and comparison.',
+  ],
+  '6.G.A.1': [
+    // prototype placeholders, as above
+    'See how a right triangle is half of a rectangle and use that to find its area from its base and height.',
+    'Decompose and rearrange triangles into rectangles and parallelograms to find the area of any triangle from its base and height.',
+    'Find the areas of parallelograms and trapezoids by cutting them into rectangles and triangles and rearranging the pieces.',
+    'Break polygons into triangles and rectangles, or surround them with a rectangle and subtract, to find their total area.',
+    'Solve real-world problems about floors, gardens, and designs by finding the areas of triangles, quadrilaterals, and other polygons.',
+    'Review area formulas for triangles, parallelograms, and trapezoids, and how composing and decomposing shapes helps you find the area of any polygon.',
   ],
 };
 // Session goals shown in the lesson popup. Prototype placeholders written from each lesson's description; replace with the real session goals.
@@ -1153,6 +1171,39 @@ const NAMED_GOALS = {
       'Review the volume formulas for cylinders, cones and spheres.',
       'Use cone-cylinder relationships and scaling effects.',
       'Solve multi-step capacity and comparison problems.',
+    ],
+  ],
+  '6.G.A.1': [
+    // prototype placeholders
+    [
+      'Explain why a right triangle is half of a rectangle.',
+      'Find the area of a right triangle from its base and height.',
+      'Check an answer by drawing the matching rectangle.',
+    ],
+    [
+      'Pick a base and its matching height in any triangle.',
+      'Rearrange a triangle into a parallelogram to see its area.',
+      'Find the area of any triangle with A = 1/2 bh.',
+    ],
+    [
+      'Turn a parallelogram into a rectangle to find its area.',
+      'Split a trapezoid into triangles and a rectangle.',
+      'Find the areas of parallelograms and trapezoids.',
+    ],
+    [
+      'Break a polygon into triangles and rectangles.',
+      'Surround a shape with a rectangle and subtract the extra parts.',
+      'Find the total area of an irregular polygon.',
+    ],
+    [
+      'Turn a real situation into an area problem.',
+      'Choose which shapes to break a floor plan into.',
+      'Solve multi-step area problems with units.',
+    ],
+    [
+      'Review the area formulas for triangles and quadrilaterals.',
+      'Choose between composing and decomposing a shape.',
+      'Solve mixed area problems like a real test.',
     ],
   ],
 };

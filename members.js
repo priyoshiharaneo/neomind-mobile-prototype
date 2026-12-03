@@ -131,7 +131,7 @@ function membersScreen() {
       `<button class="mbc" data-a="mbOpen" data-i="${i}" aria-label="${esc(m.first)} ${esc(m.last)}, ${m.admin ? 'admin' : 'student'}">${mbAvatar(m)}<span class="who"><span class="nm">${esc(m.first)} ${esc(m.last)}<span class="tag${m.admin ? ' admin' : ''}">${m.admin ? 'Admin' : 'Student'}</span></span><small>${esc(m.email)}</small></span>${ic('right', 24, '#0F172A', 1.8)}</button>`
   ).join('');
   const open = S.mbOpen != null ? MEMBERS[S.mbOpen] : null;
-  return `${statusBar()}${header()}<div class="scroll" id="scroll"><div class="mbs">${cards}</div><div style="height:140px"></div></div>
+  return `${statusBar()}${header()}<div class="scroll" id="scroll"><div class="mbs">${cards}</div><div style="height:170px"></div></div>
   <button class="mbadd" data-a="mbAdd">${ic('circleplus', 24, '#64748B', 1.6)}Add student</button>${menu()}${open ? mbDrawer(open) : ''}`;
 }
 

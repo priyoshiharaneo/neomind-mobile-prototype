@@ -172,7 +172,7 @@
         box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: space-around;
         padding: 0 8px;
         z-index: 20;
       }
@@ -1410,9 +1410,54 @@
         background: #fff;
         overflow: hidden;
       }
-      .sframe img {
+      /* the slide is the live lesson's card: stacked when vertical, two columns when horizontal or full screen */
+      .live.lslide {
+        padding: 12px;
+        max-width: none;
+        margin: 0;
+      }
+      .sfcard {
         width: 100%;
+        max-height: 100%;
+        overflow: auto;
+        border-radius: 12px;
+        background: #fff;
+        padding: 0;
+        scrollbar-width: none;
+      }
+      /* horizontal slides: like the horizontal live lesson, no header or navbar; a slim slide bar at the bottom */
+      .phone.land .hdr,
+      .phone.land .menu {
+        display: none;
+      }
+      .phone.land .player {
+        height: 52px;
+        padding-bottom: 0;
+      }
+      .phone.land .mh {
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+      .lgrid.two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .lgrid.two .lbox,
+      .lgrid.two .sol {
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        padding: 16px 20px;
+      }
+      .lgrid.two .sol .q {
         display: block;
+        margin-bottom: 8px;
+      }
+      .opt {
+        cursor: default;
+      }
+      button.opt {
+        cursor: pointer;
       }
       /* player bar sits right on the navbar: its band runs down behind the menu, the controls just above it */
       .player {
@@ -1903,14 +1948,18 @@
       .pg button:disabled {
         opacity: 0.35;
       }
+      /* Browse topics sits right above Continue, pinned with it */
       .browse {
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 10px;
         width: 100%;
-        height: 48px;
+        height: 40px;
         font-size: 15px;
+      }
+      .nc-btns .browse {
+        margin-bottom: -4px;
       }
       /* sits right on the navbar (menu: 8px from the bottom, 48px tall) */
       .nc-btns {
@@ -2425,7 +2474,7 @@
         gap: 12px;
         width: 100%;
         text-align: left;
-        padding: 16px 48px 16px 16px;
+        padding: 16px;
       }
       .radio {
         flex: none;
@@ -2494,17 +2543,6 @@
         background: #f1f5f9;
         color: #334155;
         font-weight: 500;
-      }
-      .tinfo {
-        position: absolute;
-        right: 10px;
-        top: 12px;
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
       }
       .found {
         display: flex;
@@ -2704,6 +2742,12 @@
         letter-spacing: 0.6px;
         text-transform: uppercase;
         color: var(--slate);
+      }
+      /* "In this lesson" in sentence case */
+      .iex b.sent {
+        font-size: 14px;
+        letter-spacing: 0;
+        text-transform: none;
       }
       .upbox {
         background: #fff;
@@ -3001,6 +3045,20 @@
         text-align: center;
         animation: up 0.25s ease-out;
       }
+      .ldx {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ldx:hover {
+        background: #f1f5f9;
+      }
       .ldic {
         display: inline-flex;
         width: 56px;
@@ -3169,6 +3227,28 @@
         border-radius: 999px;
         background: #0f172a;
         color: #fff;
+      }
+      /* the locked bubble: one line, the message and a close button */
+      .isheet.lockb {
+        padding: 14px 12px 14px 18px;
+      }
+      .lockb .locknote {
+        flex-wrap: nowrap;
+        margin: 0;
+        padding: 0;
+        background: none;
+        font-size: 14px;
+        line-height: 1.35;
+        color: #334155;
+      }
+      .lockb .locknote svg {
+        flex: none;
+      }
+      .lockb .locknote button {
+        flex: none;
+        display: flex;
+        margin-left: auto;
+        padding: 6px;
       }
       .locknote {
         display: flex;
@@ -4006,6 +4086,16 @@
       /* once the student types, only their text shows; the label stays for screen readers */
       .srow .pre.sr {
         margin: 0;
+      }
+      /* once you start typing, the bar is slimmer */
+      .srow {
+        transition: height 0.2s ease;
+      }
+      .sbox.typed .srow {
+        height: 46px;
+      }
+      .sbox.typed {
+        border-radius: 23px;
       }
       /* homework help mic check, full screen inside the phone */
       .micframe {
@@ -5601,24 +5691,26 @@
         font-size: 12px;
         color: #334155;
       }
+      /* Add student (Figma Mobile 1261:99148): an 80px card-like button above the navbar */
       .mbadd {
         position: absolute;
         left: 16px;
         right: 16px;
         bottom: 64px;
         z-index: 18;
-        height: 44px;
+        height: 80px;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 16px;
         border: 1px solid #94a3b8;
-        border-radius: 100px;
+        border-radius: 16px;
         background: var(--bg);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
         color: #64748b;
         font-size: 14px;
         font-weight: 600;
+        line-height: 16px;
       }
       .mbd {
         position: absolute;
@@ -5777,6 +5869,296 @@
         justify-content: center;
         gap: 10px;
       }
+      /* archive */
+      .arcs {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+      }
+      .arc {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 4px 4px rgba(0, 0, 0, 0.04);
+      }
+      .arc img {
+        flex: none;
+        width: 40px;
+        height: 40px;
+      }
+      .arc span {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .arc b {
+        font-size: 15px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .arc small {
+        font-size: 12px;
+        color: #64748b;
+      }
+      .arc button {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 14px;
+        border: 1px solid #77e3e9;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1b8e9f;
+      }
+      .arc-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin-top: 60px;
+        padding: 0 24px;
+        text-align: center;
+        color: #334155;
+      }
+      .arc-empty p {
+        margin: 0;
+        font-size: 14px;
+        color: #64748b;
+      }
+      /* settings drawer */
+      .sd-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 70;
+        background: rgba(15, 23, 42, 0.35);
+        animation: fade 0.2s;
+      }
+      .sd {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 71;
+        width: 88%;
+        display: flex;
+        flex-direction: column;
+        padding: 52px 16px 0;
+        background: #f8fafc;
+        border-radius: 0 24px 24px 0;
+        box-shadow: 10px 0 30px rgba(15, 23, 42, 0.18);
+        animation: sd-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .sd.out {
+        animation: sd-out 0.22s ease-in forwards;
+      }
+      .sd-scrim.out {
+        animation: nm-fade-out 0.22s ease-in forwards;
+      }
+      @keyframes sd-in {
+        from {
+          transform: translateX(-100%);
+        }
+      }
+      @keyframes sd-out {
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      .sdtop {
+        display: flex;
+        justify-content: space-between;
+      }
+      .sdbtn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* who's signed in, at the top (replaces the "Settings" title) */
+      .sdme {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 14px 0 16px;
+        padding: 12px;
+        border-radius: 16px;
+        text-align: left;
+      }
+      .sdme:hover {
+        background: #eefdfd;
+      }
+      .sdme .pic {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #3eced8;
+        color: #fff;
+        font-size: 26px;
+        font-weight: 700;
+      }
+      .sdme .pic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .sdme > span:nth-child(2) {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .sdme b {
+        font-size: 20px;
+      }
+      .sdme small {
+        font-size: 14px;
+        color: #64748b;
+      }
+      .sdscroll {
+        flex: 1;
+        overflow-y: auto;
+        padding-bottom: 24px;
+        scrollbar-width: none;
+      }
+      .sdacc,
+      .sdgift {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #fff;
+        font-size: 15px;
+        text-align: left;
+      }
+      .sdacc span {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+      .sdacc b {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #3eced8;
+        color: #fff;
+        font-size: 12px;
+      }
+      .sdgift {
+        margin-top: 10px;
+        font-weight: 600;
+      }
+      .sdh {
+        margin: 22px 8px 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #64748b;
+      }
+      .sdg {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .sdrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 54px;
+        padding: 0 16px;
+        background: #fff;
+        font-size: 15px;
+        text-align: left;
+      }
+      .sdrow:hover {
+        background: #eefdfd;
+      }
+      .sdrow span {
+        flex: 1;
+      }
+      .sdrow em {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-style: normal;
+        font-size: 14px;
+        color: #64748b;
+      }
+      .wa-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 80;
+        background: rgba(15, 23, 42, 0.35);
+        animation: fade 0.15s;
+      }
+      .wa {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        top: 50%;
+        z-index: 81;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 24px;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+        text-align: center;
+      }
+      .wa-ic {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #eefdfd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .wa h3 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .wa p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.4;
+        color: #475569;
+      }
+      .wa-btns {
+        align-self: stretch;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 4px;
+      }
       /* stats */
       .stats {
         padding: 16px 16px 8px;
@@ -5900,28 +6282,6 @@
         background: #fff;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
         overflow: hidden;
-      }
-      .stlink {
-        display: block;
-        width: 100%;
-        text-align: left;
-        font: inherit;
-        color: inherit;
-        cursor: pointer;
-        transition:
-          border-color 0.15s,
-          box-shadow 0.15s;
-      }
-      .stlink:hover {
-        border-color: #77e3e9;
-        box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
-      }
-      .tbar.std {
-        padding: 0;
-        background: none;
-      }
-      .tbar.std .pill {
-        font-size: 16px;
       }
       .sttl {
         display: grid;
@@ -6078,56 +6438,6 @@
       .sth button {
         display: flex;
       }
-      .sttps {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-      .sttp {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        height: 32px;
-        font-size: 14px;
-      }
-      .sttp i {
-        width: 40px;
-        height: 8px;
-        border-radius: 100px;
-      }
-      .stun {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        margin-top: -4px;
-      }
-      .stun b {
-        font-size: 16px;
-      }
-      .stun span {
-        font-size: 12px;
-        color: #334155;
-      }
-      .stq {
-        position: relative;
-        height: 100px;
-        margin-top: 4px;
-      }
-      .stbars {
-        height: 100%;
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        padding-left: 12px;
-      }
-      .stbars i {
-        width: 16px;
-        border-radius: 4px;
-        background: #e2e8f0;
-      }
-      .stbars i.e {
-        visibility: hidden;
-      }
       .stavg {
         position: absolute;
         left: 4px;
@@ -6272,17 +6582,6 @@
       .sfrot .sfstage img {
         width: auto;
         height: 100%;
-      }
-      .sfsplit {
-        display: flex;
-        gap: 12px;
-        align-items: stretch;
-      }
-      .sfsplit span {
-        height: 100%;
-        border-radius: 8px;
-        background: #fff url(./assets/slide-02.png) no-repeat;
-        background-size: 100% auto;
       }
       .sfsplit .sfa {
         aspect-ratio: 1330 / 1117; /* the text cards: top 58% of the slide */
@@ -6437,6 +6736,25 @@
           '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
         layers:
           '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+        archive:
+          '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+        restore:
+          '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+        usercog:
+          '<path d="m14.305 19.53.923-.382"/><path d="m15.228 16.852-.923-.383"/><path d="m16.852 15.228-.383-.923"/><path d="m16.852 20.772-.383.924"/><path d="m19.148 15.228.383-.923"/><path d="m19.53 21.696-.382-.924"/><path d="M2 21a8 8 0 0 1 10.434-7.62"/><path d="m20.772 16.852.924-.383"/><path d="m20.772 19.148.924.383"/><circle cx="10" cy="8" r="5"/><circle cx="18" cy="18" r="3"/>',
+        languages:
+          '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+        gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+        bell: '<path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/>',
+        external:
+          '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+        ticket:
+          '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+        shield:
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V9a2 2 0 0 1 4 0v1"/>',
+        help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+        logout:
+          '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
         circleplus: '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>',
         save: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
         bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
@@ -6669,21 +6987,23 @@
         `<div class="status${alt ? ' alt' : ''}" aria-hidden="true"><span>19:10</span><span class="sys"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#000"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#000"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#000"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#000"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.4 8.4 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.9 6.8 6.8 0 0 0 3.2 5.8L4.4 7c1-.9 2.2-1.4 3.6-1.4Zm0 3.3c.5 0 1 .2 1.3.5L8 10.8 6.7 9.4c.3-.3.8-.5 1.3-.5Z" fill="#000"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" stroke="#000" opacity=".35" fill="none"/><rect x="2" y="2" width="19" height="8" rx="1.6" fill="#000"/><path d="M24 4v4c.8-.3 1.3-1.1 1.3-2S24.8 4.3 24 4Z" fill="#000" opacity=".4"/></svg></span></div>`;
       const header = () =>
         S.role === 'parent'
-          ? `<div class="hdr phdr"><button class="avatar" aria-label="Profile" data-a="soon">${ic('user', 18, '#fff', 1.6)}</button><span>Hi ${esc(S.parentName || 'Marcus')}</span></div>`
-          : `<div class="hdr"><button class="avatar" aria-label="Profile" data-a="soon">${ic('user', 18, '#fff', 1.6)}</button><div class="cur" aria-label="0 stars, 0 gems, 0 minutes"><img src="${A('cur-star.svg')}" alt=""><span>0</span><img src="${A('cur-gem.svg')}" alt=""><span>0</span><img src="${A('cur-clock.svg')}" alt=""><span>0</span></div></div>`;
+          ? `<div class="hdr phdr"><button class="avatar" aria-label="Open settings" aria-haspopup="dialog" data-a="drawer">${ic('user', 18, '#fff', 1.6)}</button><span>Hi ${esc(S.parentName || 'Marcus')}</span></div>`
+          : `<div class="hdr"><button class="avatar" aria-label="Open settings" aria-haspopup="dialog" data-a="drawer">${ic('user', 18, '#fff', 1.6)}</button><div class="cur" aria-label="0 stars, 0 gems, 0 minutes"><img src="${A('cur-star.svg')}" alt=""><span>0</span><img src="${A('cur-gem.svg')}" alt=""><span>0</span><img src="${A('cur-clock.svg')}" alt=""><span>0</span></div></div>`;
       // the active tab follows the screen; every other screen counts as the study plan
-      const MENU = [
+      // the student gets Archive (their swiped-away courses); a parent has no courses to archive, so keeps Members
+      const MENU = (par) => [
         ['home', 'Study plan', 'home'],
         ['chart', 'Stats', 'stats'],
-        ['users', 'Members', 'members'],
-        ['settings', 'Settings', 'soon'],
-      ];
+        par ? ['users', 'Members', 'members'] : ['archive', 'Archive', 'archive'],
+      ]; // settings live in the drawer behind the profile picture
       const menu = () => {
-        const tab = S.scr === 'stats' ? 'stats' : S.scr === 'members' ? 'members' : 'home';
-        return `<nav class="menu" aria-label="Main">${MENU.map(([i, l, a]) => {
-          const on = a === tab;
-          return `<button${on ? ' class="on" aria-current="page"' : ''} aria-label="${l}" data-a="${a}">${ic(i, 24, on ? '#0F172A' : '#334155', on ? 1.8 : 1.6)}</button>`;
-        }).join('')}</nav>`;
+        const tab = ['stats', 'archive', 'members'].includes(S.scr) ? S.scr : 'home';
+        return `<nav class="menu" aria-label="Main">${MENU(S.role === 'parent')
+          .map(([i, l, a]) => {
+            const on = a === tab;
+            return `<button${on ? ' class="on" aria-current="page"' : ''} aria-label="${l}" data-a="${a}">${ic(i, 24, on ? '#0F172A' : '#334155', on ? 1.8 : 1.6)}</button>`;
+          })
+          .join('')}</nav>`;
       };
       const fmt = (s) =>
         String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
@@ -6759,7 +7079,7 @@
           done = rd.tail === 'star' || rd.allDone;
         const endP = starEnd ? { x: 195, y: lastY(rd.count) } : nodeAt(rd.count + 1);
         if (rd.tail === 'add')
-          nodes += `<button class="node add${rd.canAdd ? ' on' : ''}${fx('road') && c.kind === 'demand' ? ' popin late' : ''}" style="left:${endP.x}px;top:${endP.y}px" aria-label="${rd.canAdd ? 'Add a lesson to your path' : 'Add a lesson. Finish the quiz first'}" aria-haspopup="dialog" data-a="addOpen"><img src="${A(rd.canAdd ? 'road-cur-base.svg' : 'road-todo-base.svg')}" alt=""><img src="${A(rd.canAdd ? 'road-cur-top.svg' : 'road-todo-top.svg')}" alt="" class="top">${ic('plusplain', 22, '#fff', 3)}</button>`;
+          nodes += `<button class="node add${rd.canAdd ? ' on' : ''}${fx('road') && c.kind === 'demand' ? ' popin late' : ''}" style="left:${endP.x}px;top:${endP.y}px" aria-label="${rd.canAdd ? 'Add a lesson to your path' : 'Add a lesson (finish this lesson’s quiz first)'}" aria-haspopup="dialog" data-a="addOpen"><img src="${A(rd.canAdd ? 'road-cur-base.svg' : 'road-todo-base.svg')}" alt=""><img src="${A(rd.canAdd ? 'road-cur-top.svg' : 'road-todo-top.svg')}" alt="" class="top">${ic('plusplain', 22, '#fff', 3)}</button>`;
         if (starEnd)
           nodes += `<button class="node star${done ? '' : ' goal'}" style="left:${endP.x}px;top:${endP.y}px" aria-label="${done ? 'Course complete' : 'End of the course'}" data-a="starDone"><span class="sglow" aria-hidden="true"></span><img src="${A('road-star.svg')}" alt=""><span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span></button>`;
         const lesson = c.kind ? c.lessons[Math.min(CUR, rd.count) - 1] : null;
@@ -6850,23 +7170,23 @@
           const x = c.pool.find((l) => l.id === S.addPick);
           return `<div class="scrim" data-a="addBack"></div><div class="isheet apop" ${at} role="dialog" aria-modal="true" aria-labelledby="cf-t">
       <div class="ih"><span><span class="kick">${recKick(c, x)}</span><h2 id="cf-t">${esc(x.title)}</h2></span><button aria-label="Close" data-a="addClose">${ic('x', 22, '#0F172A', 1.8)}</button></div>
-      <div class="iex"><b>In this lesson</b><p class="idesc">${esc(x.desc || x.title)}</p></div>
+      <div class="iex"><b class="sent">In this lesson</b><p class="idesc">${esc(x.desc || x.title)}</p></div>
       <button class="cfmore" data-a="addFull" aria-expanded="${!!S.addFull}" aria-controls="cf-full">${S.addFull ? 'Show less' : 'Full description'}</button>
       ${S.addFull ? `<div class="cffull" id="cf-full"><b>Goals</b><ul class="goals">${x.goals.map((g) => `<li>${ic('check', 16, '#1B8E9F', 2.4)}${esc(g)}</li>`).join('')}</ul><b>Example</b><button class="eximg" data-a="exZoom" aria-label="Example image placeholder. View full screen">${EXIMG}Image placeholder<span class="exexp" aria-hidden="true">${ic('max', 16, '#fff', 2)}</span></button><p class="extext">${esc(exampleOf(c))}</p></div>` : ''}
       <div class="ldbtns"><button class="nc-s" data-a="addBack">Back</button><button class="nc-p" data-a="addConfirm">Add lesson ${ic('right', 20, '#fff', 2)}</button></div></div>`;
         }
+        // locked (quiz not done): the bubble holds only the message, like the lesson-by-lesson branch
+        if (!rd.canAdd)
+          return `<div class="scrim" data-a="addClose"></div><div class="isheet addbox apop lockb" ${at} role="dialog" aria-label="Add a lesson"><div class="locknote" role="note">${ic('lock', 18, '#64748B', 1.8)}<span>Finish the quiz before adding another lesson</span><button aria-label="Close" data-a="addClose">${ic('x', 20, '#0F172A', 1.8)}</button></div></div>`;
         const cards = rd.recs
           .map(
             (x, i) =>
               `<button class="recard${i === 0 ? ' best' : ''}" data-a="addPick" data-id="${x.id}" ${rd.canAdd ? '' : 'disabled'} aria-label="${i === 0 ? 'Suggested. ' : ''}${recKick(c, x)}: ${esc(x.title)}, ${x.dur} minutes">${i === 0 ? `<span class="besttab">${ic('spark', 12, '#fff', 2)}Suggested</span>` : ''}<span class="rcov"><b>${esc(x.title)}</b><em>${recKick(c, x)}</em></span></button>`
           )
           .join('');
-        const lock = rd.canAdd
-          ? ''
-          : `<div class="locknote" role="note">${ic('lock', 18, '#64748B', 1.8)}<span>Finish the quiz before adding another lesson</span><span class="chk">${ic(S.step !== 'live' ? 'ccheck' : 'circle', 16, S.step !== 'live' ? '#1B8E9F' : '#94A3B8', 2)}Live lesson ${ic('circle', 16, '#94A3B8', 2)}Quiz</span></div>`;
         return `<div class="scrim" data-a="addClose"></div><div class="isheet addbox apop" ${at} role="dialog" aria-modal="true" aria-labelledby="pk-t">
     <div class="ih"><span><h2 id="pk-t" style="margin:0">Add a lesson to your path</h2><span class="muted" style="font-size:14px">Suggested for you after ${esc(last.title)}</span></span><span class="ihbtns"><button aria-label="Close" data-a="addClose">${ic('x', 22, '#0F172A', 1.8)}</button></span></div>
-    ${lock}<div class="recs">${cards}</div><div class="smorerow"><button class="smore" data-a="searchMore">${ic('search', 16, '#1B8E9F', 2)}Search more</button></div></div>`;
+    <div class="recs">${cards}</div><div class="smorerow"><button class="smore" data-a="searchMore">${ic('search', 16, '#1B8E9F', 2)}Search more</button></div></div>`;
       }
       function startPop() {
         const files = FILES.map(
@@ -6906,8 +7226,8 @@
         }
         const quiz = S.step !== 'live';
         const card = `<div class="lcard${fx('lesson') ? ' cpop' : ''}" style="top:${top}px;--ax:${cur.x - 26}px" role="dialog" aria-label="${quiz ? 'Quiz' : 'Live lesson'}">
-    <div class="lrow"><div class="art"><img src="${A(quiz ? 'quiz-great.svg' : 'card-live.svg')}" alt="" style="${quiz ? 'width:86px;height:86px;border-radius:50%;object-fit:cover' : ''}"></div>
-    <div class="meta"><b>${quiz ? 'Quiz' : 'Live lesson'}</b><div class="bar"><span><i style="width:${quiz ? (S.quizDone ? 100 : 0) : course().kind || course().cur === 1 ? 0 : 74}%"></i></span>${quiz ? (S.quizDone ? '100%' : '0%') : course().kind || course().cur === 1 ? '0%' : '74%'}</div><div class="mins">${ic('clock', 22, '#fff', 1.8)}${quiz ? '3 questions' : (course().kind ? course().lessons[Math.min(roadOf(course()).cur, course().lessons.length) - 1].dur : 32) + ' minutes'}</div></div></div>
+    <div class="lrow"><div class="art"><img src="${A(quiz ? 'card-quiz.svg' : 'card-live.svg')}" alt="" style="${quiz ? 'width:100px;height:80px' : ''}"></div>
+    <div class="meta"><b>${quiz ? 'Quiz' : 'Live lesson'}</b><div class="bar"><span><i style="width:${quiz ? (S.quizDone ? 100 : 0) : course().kind || course().cur === 1 ? 0 : 74}%"></i></span>${quiz ? (S.quizDone ? '100%' : '0%') : course().kind || course().cur === 1 ? '0%' : '74%'}</div><div class="mins">${ic('clock', 22, '#fff', 1.8)}${quiz ? QUIZ.length + (QUIZ.length === 1 ? ' question' : ' questions') : (course().kind ? course().lessons[Math.min(roadOf(course()).cur, course().lessons.length) - 1].dur : 32) + ' minutes'}</div></div></div>
     <button class="btn-w" data-a="${quiz ? 'startQuiz' : 'startLive'}">${S.quizDone ? 'Review' : S.step === 'live' ? 'Start' : 'Start quiz'} ${ic('right', 20, '#0F172A', 2)}</button></div>`;
         const resTop = top + 202; // 12px under the 190px lesson card
         const res = `<div class="res${fx('lesson') ? ' cpop2' : ''}" style="top:${resTop}px"><button class="res-h" data-a="res" aria-expanded="${S.res}">Additional resources ${ic(S.res ? 'up' : 'down', 24, '#0F172A', 1.8)}</button>
@@ -6918,7 +7238,7 @@
         const cards = S.courses
           .map((c) => {
             const sel = c.id === S.course;
-            return `<div class="cwrap"><div class="del"><button data-a="del" data-id="${c.id}" aria-label="Archive ${esc(c.name)}">${ic('trash', 26, '#fff', 1.8)}</button></div>
+            return `<div class="cwrap"><div class="del"><button data-a="del" data-id="${c.id}" aria-label="Archive ${esc(c.name)}">${ic('archive', 26, '#fff', 1.8)}</button></div>
       <div class="ccard${sel ? ' sel' : ''}" data-swipe="${c.id}"><button class="top" style="width:100%" data-a="pick" data-id="${c.id}"><img src="${A(c.icon)}" alt="">${esc(c.name)}</button>
       ${sel ? `<div class="prog"><span><i style="width:${c.pct}%"></i></span>${c.pct}%</div>` : ''}</div></div>`;
           })
@@ -6971,11 +7291,11 @@
         // a parent's one free lesson ends here; there's no quiz for them
         if (S.parentTrial)
           return `<div class="ldone" role="dialog" aria-modal="true" aria-labelledby="ld-t">${confetti(40)}
-    <div class="ldcard"><span class="ldic">${ic('check', 28, '#fff', 3)}</span><h2 id="ld-t">Lesson complete!</h2><p>That was your free live lesson with ${tutorOf().name}. Invite your child so they can keep going.</p>
+    <div class="ldcard"><button class="ldx" aria-label="Close" data-a="suTrialDone">${ic('x', 22, '#0F172A', 1.8)}</button><span class="ldic">${ic('check', 28, '#fff', 3)}</span><h2 id="ld-t">Lesson complete!</h2><p>That was your free live lesson with ${tutorOf().name}. Invite your child so they can keep going.</p>
     <div class="ldbtns"><button class="nc-p" data-a="suTrialDone">Continue ${ic('right', 20, '#fff', 2)}</button></div></div></div>`;
         return `<div class="ldone" role="dialog" aria-modal="true" aria-labelledby="ld-t">${confetti(40)}
-    <div class="ldcard"><span class="ldic">${ic('check', 28, '#fff', 3)}</span><h2 id="ld-t">Lesson complete!</h2><p>You finished <b>${esc(curLessonTitle() || 'Lesson ' + lnum())}</b> with ${tutorOf().name}. Take the quiz to lock in what you learned.</p>
-    <div class="ldbtns"><button class="nc-s" data-a="liveRec">${ic('play', 18, '#0F172A', 1)}Watch recording</button><button class="nc-p" data-a="liveQuiz">Quiz ${ic('right', 20, '#fff', 2)}</button></div></div></div>`;
+    <div class="ldcard"><button class="ldx" aria-label="Close and go back to the study plan" data-a="back">${ic('x', 22, '#0F172A', 1.8)}</button><span class="ldic">${ic('check', 28, '#fff', 3)}</span><h2 id="ld-t">Lesson complete!</h2><p>You finished <b>${esc(curLessonTitle() || 'Lesson ' + lnum())}</b> with ${tutorOf().name}. Take the quiz to lock in what you learned.</p>
+    <div class="ldbtns"><button class="nc-s" data-a="liveRec">${ic('play', 18, '#0F172A', 1)}Recording</button><button class="nc-p" data-a="liveQuiz">Quiz ${ic('right', 20, '#fff', 2)}</button></div></div></div>`;
       }
 
       /* ---------- quiz ---------- */
@@ -7041,16 +7361,19 @@
       }
 
       /* ---------- slides + recording ---------- */
-      // The slide picture: only slide 2 exists in the Figma file, so it stands in for every slide of the deck
-      const slideImg = (cls = '') =>
-        `<img class="${cls}" src="${A('slide-02.png')}" alt="Slide ${S.slide} of 20: Balancing the Equation. Equations are like scales; the magic number; balancing in action." draggable="false">`;
+      // Class slides show the same slide as the live lesson (the problem and its solution), read only; it stands in for every slide of the deck
+      const slideCard = (two) =>
+        `<div class="lgrid${two ? ' two' : ''}" role="img" aria-label="Slide ${S.slide} of 20: ${LIVE.text.replace(/<br>/g, ' ')}">
+    <div class="lbox"><span class="tag">TOGETHER • PRACTICE</span><h2>Problem</h2><p>${LIVE.text}</p><div class="lab">CHOOSE AN ANSWER</div>${LIVE.opts.map(([k, t]) => `<div class="opt"><span class="k">${k}</span><span>${t}</span></div>`).join('')}</div>
+    <div class="sol"><div class="lab" style="margin-top:2px">SOLUTION</div>${LIVE.steps.map((t, i) => `<div class="q${i ? ' more' : ''}">${t}</div>`).join('')}</div>
+  </div>`;
       const slideAnim = () => (fx('slide') ? (S.slideDir === 'next' ? 'sl-next' : 'sl-prev') : '');
       function slideFull() {
         // Maximised slide: swipe left / right to change slides; a hand shows the swipe for a few seconds, then fades
         // Horizontal: on a vertical phone the whole view turns 90° (like a video going landscape), so the slide fills the long side
         return `<div class="sfull" id="sfull" role="dialog" aria-modal="true" aria-label="Slides, full screen"><div class="sfrot" id="sfrot">
     <div class="sfh"><span aria-live="polite">${S.slide}/20</span><button aria-label="Exit full screen" data-a="slideMin">${ic('x', 24, '#fff', 2)}</button></div>
-    <div class="sfstage"><div class="sfsplit ${slideAnim()}" role="img" aria-label="Slide ${S.slide} of 20: Balancing the Equation. Equations are like scales; the magic number; balancing in action."><span class="sfa"></span><span class="sfb"></span></div></div>
+    <div class="sfstage"><div class="sfcard live ${slideAnim()}">${slideCard(true)}</div></div>
     <button class="sfnav l" aria-label="Previous slide" data-a="prev" ${S.slide <= 1 ? 'disabled' : ''}>${ic('left', 28, '#fff', 2)}</button>
     <button class="sfnav r" aria-label="Next slide" data-a="nextSlide" ${S.slide >= 20 ? 'disabled' : ''}>${ic('right', 28, '#fff', 2)}</button>
     ${fx('swipehint') ? `<div class="swipehint" aria-hidden="true"><span class="hand">${ic('hand', 34, '#fff', 1.8)}</span><b>Swipe to change slides</b></div>` : ''}
@@ -7058,7 +7381,7 @@
       }
       function slidesScreen() {
         return `${statusBar()}${header()}<div class="scroll" style="background:#fff"><div class="mh"><h2>Slides</h2><div><button aria-label="Close" data-a="toPlan">${ic('x', 24, '#334155', 1.8)}</button><button aria-label="Full screen" data-a="slideMax">${ic('full', 24, '#334155', 1.8)}</button></div></div>
-    <div class="sframe" id="sframe">${slideImg(slideAnim())}</div><div style="height:170px"></div></div>${S.slideFull ? slideFull() : ''}
+    <div class="sframe" id="sframe"><div class="live lslide ${slideAnim()}">${slideCard(false)}</div></div><div style="height:170px"></div></div>${S.slideFull ? slideFull() : ''}
     <div class="player"><button aria-label="Previous slide" data-a="prev" ${S.slide <= 1 ? 'disabled style="opacity:.35"' : ''}>${ic('cleft', 26, '#334155', 1.8)}</button><span style="width:60px;text-align:center" aria-live="polite">${S.slide}/20</span><button aria-label="Next slide" data-a="nextSlide" ${S.slide >= 20 ? 'disabled style="opacity:.35"' : ''}>${ic('cright', 26, '#334155', 1.8)}</button></div>${menu()}`;
       }
       function recordingScreen() {
@@ -7119,16 +7442,14 @@
         ],
         ['warn', '#F1A327', 'Attention', 'You paused halfway through. Ready to finish?'],
       ];
-      // sample numbers per course: topics [uncovered, basic, proficient, mastered], units done/total, quiz %, minutes dedicated/estimated
+      // sample numbers per course: quiz % by unit, its average, minutes dedicated/estimated
       const ST_DATA = [
         {
-          topics: [3, 2, 1, 1],
-          units: [7, 10],
           quiz: [84, 100, 70, 45, 100, 60, 82],
           avg: 78,
           mins: [60, 94],
         },
-        { topics: [4, 1, 2, 0], units: [3, 8], quiz: [66, 90, 72], avg: 76, mins: [35, 80] },
+        { quiz: [66, 90, 72], avg: 76, mins: [35, 80] },
       ];
       const stTime = (d) =>
         `<div class="sttm"><div><span>Dedicated</span><span class="row"><i style="width:${Math.round((d.mins[0] / d.mins[1]) * 100)}%;background:#90E472"></i><em>${d.mins[0]}’</em></span></div><div><span>Estimated</span><span class="row"><i style="flex:1;background:#F1F5F9"></i><em>${d.mins[1]}’</em></span></div></div>`;
@@ -7153,7 +7474,7 @@
       // [activity, done %, planned %]; planned is the dashed mark
       const ST_TIME = {
         Required: [
-          ['Live sessions', 99, 88, '#FF9595'],
+          ['Live lessons', 99, 88, '#90E472'],
           ['Quizzes', 82, 63, '#90E472'],
         ],
         Optional: [
@@ -7162,9 +7483,8 @@
           ['Summary', 12],
         ],
       };
-      function statsDetail() {
-        const sel = S.courses.find((c) => c.id === S.stCourse) || course(),
-          d = ST_DATA[S.courses.indexOf(sel) % ST_DATA.length];
+      // the detailed cards (Figma Mobile 2349:122428): topics with levels, quiz scores by unit, time by activity, engagement
+      function stDetailCards(d) {
         const topics = ST_TOPICS.map(
           ([t, l]) =>
             `<li><button data-a="stPre" data-i="${ST_TOPICS.findIndex((x) => x[0] === t)}"><span>${t}</span><i style="background:${ST_LEVEL[l][1]}" title="${ST_LEVEL[l][0]}" aria-label="${ST_LEVEL[l][0]}"></i></button></li>`
@@ -7182,13 +7502,10 @@
                 `<div class="sttr"><span>${t}</span><span class="trk"><i style="width:${v}%;background:${c || '#90E472'}"></i>${plan ? `<u style="left:${plan}%" aria-label="Planned ${plan}%"></u>` : ''}</span></div>`
             )
             .join('')}</div></div>`;
-        return `${statusBar()}${header()}<div class="scroll" id="scroll"><div class="stats">
-    <div class="tbar std"><button class="back" aria-label="Back to stats" data-a="stats">${ic('left', 22, '#334155', 2)}</button><div class="pill"><span>${esc(sel.name)}</span></div></div>
-    <section class="stc"><div class="sttl"><b>Topics</b>${ic('listplus', 24, '#0F172A', 1.8)}<span>Level</span></div><ul class="sttlist">${topics}</ul></section>
+        return `    <section class="stc"><div class="sttl"><b>Topics</b>${ic('listplus', 24, '#0F172A', 1.8)}<span>Level</span></div><ul class="sttlist">${topics}</ul></section>
     <section class="stc"><div class="sth"><b>Quiz results by unit (%)</b></div><div class="stq2"><div class="stus">${bars}</div><span class="stavg" style="bottom:${d.avg + 22}px"></span><span class="stavl" style="top:auto;bottom:${d.avg - 8}px"><span>Average</span><b>${d.avg}%</b></span></div></section>
     <section class="stc"><div class="sth"><b class="sm">Time management - to date</b><span class="plan"><u></u>Planned time</span></div>${stTime(d)}<div class="sttgs">${group('Required', ST_TIME.Required)}${group('Optional', ST_TIME.Optional)}</div></section>
-    <section class="stc steng"><b>Engagement</b><span class="soon">Coming soon</span><div>${ic('tool', 24, '#334155', 1.8)}<em>building</em></div></section>
-  </div><div class="menu-pad"></div></div>${menu()}${S.stPre != null ? stPreCard() : ''}`;
+    <section class="stc steng"><b>Engagement</b><span class="soon">Coming soon</span><div>${ic('tool', 24, '#334155', 1.8)}<em>building</em></div></section>`;
       }
       const ST_PRE = [
         'Represent addition and subtraction with objects, fingers, mental, images, drawings, sounds (e.g., claps), acting out situations, verbal expressions, or equations.',
@@ -7204,7 +7521,6 @@
       const stPreCard = () =>
         `<div class="stpre-scrim" data-a="stPreClose"></div><div class="stpre" role="dialog" aria-modal="true" aria-labelledby="stpre-t"><button class="x" aria-label="Close" data-a="stPreClose">${ic('x', 24, '#0F172A', 1.8)}</button><h3 id="stpre-t">Prerequisite ${S.stPre + 1}</h3><p>${ST_PRE[S.stPre]}</p><div class="dots">${ST_PRE.map((_, i) => `<button aria-label="Prerequisite ${i + 1}" class="${i === S.stPre ? 'on' : ''}" data-a="stPre" data-i="${i}"></button>`).join('')}</div></div>`;
       function statsScreen() {
-        if (S.stDetail) return statsDetail();
         const sel = S.courses.find((c) => c.id === S.stCourse) || course(),
           idx = S.courses.indexOf(sel),
           d = ST_DATA[idx % ST_DATA.length];
@@ -7217,25 +7533,6 @@
               `<div class="sti">${ic(i, 24, col, 1.8)}<div><b>${t}</b><p>${b}</p></div></div>`
           )
           .join('');
-        const tp = [
-          ['Uncovered', '#E2E8F0'],
-          ['Basic', '#FF9595'],
-          ['Proficient', '#FFC655'],
-          ['Mastered', '#90E472'],
-        ]
-          .map(
-            ([l, c], i) =>
-              `<span class="sttp"><i style="background:${c}"></i>${d.topics[i]} ${l}</span>`
-          )
-          .join('');
-        const pct = d.units[0] / d.units[1],
-          R = 17,
-          L = 2 * Math.PI * R;
-        const bars = Array.from({ length: 10 }, (_, i) =>
-          d.quiz[i] !== undefined
-            ? `<i style="height:${d.quiz[i]}px" title="Unit ${i + 1}: ${d.quiz[i]}%"></i>`
-            : '<i class="e"></i>'
-        ).join('');
         const list = S.stOpen
           ? `<div class="stlist" role="listbox" aria-label="Courses">${S.courses
               .map(
@@ -7244,21 +7541,14 @@
               )
               .join('')}</div>`
           : '';
-        const head = (t) => `<div class="sth"><b>${t}</b>${ic('right', 24, '#334155', 1.8)}</div>`;
-        const card = (t, body) =>
-          `<button class="stc stlink" data-a="statsMore" aria-label="${t}: see details">${head(t)}${body}</button>`;
         return `${statusBar()}${header()}<div class="scroll" id="scroll"><div class="stats">
     ${par ? `<div class="stkids" role="tablist" aria-label="Children">${kids.map((k, i) => `<button role="tab" aria-selected="${k === kid}" class="${k === kid ? 'on' : ''}" data-a="stKid" data-i="${i}"><img src="${A(k.img)}" alt="">${esc(k.first)}</button>`).join('')}</div>` : ''}
     <h2 class="stt">${ic('bulb', 24, '#0F172A', 1.8)}Insights of the week${par ? ' for ' + esc(kid.first) : ''}</h2>
     <div class="stins" role="list" aria-label="Insights of the week">${ins}</div>
     <h2 class="stt">${ic('book', 24, '#0F172A', 1.8)}${par ? esc(kid.first) + ' Courses' : 'Your courses'}</h2>
     <div class="stsel"><button aria-haspopup="listbox" aria-expanded="${!!S.stOpen}" data-a="stPick">${ic('search', 14, '#0F172A', 2)}<span>${esc(sel.name)}</span><span class="chev">${ic('down', 24, '#334155', 1.8)}</span></button>${list}</div>
-    ${card('Topics', `<div class="sttps">${tp}</div>`)}
-    ${card('Units', `<div class="stun"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${R}" fill="none" stroke="#CFF5F7" stroke-width="4"/><circle cx="20" cy="20" r="${R}" fill="none" stroke="#3ECED8" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 20 20)"/><circle cx="20" cy="20" r="10" fill="#1DB1BD"/><text x="20" y="23" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">U</text></svg><b>${d.units[0]}/${d.units[1]}</b><span>Units completed</span></div>`)}
-    ${card('Quiz results by unit (%)', `<div class="stq" aria-label="Average ${d.avg}%"><div class="stbars">${bars}</div><span class="stavg" style="bottom:${d.avg}px"><i></i></span><span class="stavl"><span>Average</span><b>${d.avg}%</b></span></div>`)}
-    ${card('Time management - to date', stTime(d))}
-    <section class="stc steng"><b>Engagement</b><span class="soon">Coming soon</span><div>${ic('tool', 24, '#334155', 1.8)}<em>building</em></div></section>
-  </div><div class="menu-pad"></div></div>${menu()}`;
+    ${stDetailCards(d)}
+  </div><div class="menu-pad"></div></div>${menu()}${S.stPre != null ? stPreCard() : ''}`;
       }
 
       // the whole suggestions box always shows: it scrolls up until its bottom clears the navbar, keeping the + pill in view if there's room
@@ -7276,6 +7566,53 @@
         let to = Math.max(want, Math.min(sc.scrollTop, keepPlus));
         to = Math.min(to, top - 8);
         sc.scrollTo({ top: Math.max(0, to), behavior: 'smooth' });
+      }
+
+      /* Settings drawer, opened from the profile picture (structure of the reference screenshot, Neomind look):
+         close + help, "Settings", the account card with the plan, an invite card, then grouped rows. */
+      function settingsDrawer() {
+        const par = S.role === 'parent',
+          me = MEMBERS[par ? 0 : 1], // Marcus for a parent, Noah for the student
+          email = me.email;
+        const row = (i, label, a, extra = '') =>
+          `<button class="sdrow" data-a="${a}">${ic(i, 22, '#0F172A', 1.7)}<span>${label}</span>${extra ? `<em>${extra}</em>` : ''}</button>`;
+        const group = (title, rows) =>
+          `<h3 class="sdh">${title}</h3><div class="sdg">${rows.join('')}</div>`;
+        return `<div class="sd-scrim" data-a="drawerClose"></div><aside class="sd" role="dialog" aria-modal="true" aria-labelledby="sd-t">
+    <div class="sdtop"><button class="sdbtn" aria-label="Close settings" data-a="drawerClose">${ic('x', 22, '#0F172A', 1.8)}</button><button class="sdbtn" aria-label="Help" data-a="soon">${ic('info', 22, '#0F172A', 1.8)}</button></div>
+    <button class="sdme" id="sd-t" data-a="drawerProfile"><span class="pic">${me.img ? `<img src="${A(me.img)}" alt="">` : esc(me.first[0])}</span><span><b>${esc(me.first)} ${esc(me.last)}</b><small>View profile</small></span>${ic('right', 20, '#64748B', 2)}</button>
+    <div class="sdscroll">
+      <button class="sdacc" data-a="soon"><span>${email}</span><b>Plus</b>${ic('down', 20, '#334155', 2)}</button>
+      <button class="sdgift" data-a="soon">${ic('gift', 22, '#1DB1BD', 1.8)}<span>Invite a friend, get free credits</span></button>
+      ${group('Account', [
+        row('usercog', 'Profile', 'drawerProfile'), // icons as in Figma Neomind Design 16766:5648
+        row('card', 'Plan and billing', 'billingWeb', `Plus ${ic('external', 14, '#64748B', 2)}`),
+        row('ticket', 'Credits', 'soon', '12 left'),
+        row('bell', 'Notifications', 'soon'),
+        row('languages', 'Language', 'soon', 'English'),
+        row('shield', 'Privacy', 'soon'),
+      ])}
+      ${group('Support', [row('help', 'Help center', 'soon'), row('logout', 'Log out', 'logout')])}
+    </div></aside>${S.webAsk ? webAskDialog() : ''}`;
+      }
+      // Billing isn't handled in the app: a short notice, then the Neomind website opens in a new tab
+      const BILLING_URL = 'https://neomindlearning.com/';
+      const webAskDialog = () =>
+        `<div class="wa-scrim" data-a="webAskClose"></div><div class="wa" role="dialog" aria-modal="true" aria-labelledby="wa-t"><span class="wa-ic">${ic('external', 26, '#1DB1BD', 1.8)}</span><h3 id="wa-t">Manage billing on the web</h3><p>For now, you can’t manage your subscription here. We know, it’s not ideal.</p><div class="wa-btns"><button class="nc-s" data-a="webAskClose">Cancel</button><button class="nc-p" data-a="billingGo">Continue</button></div></div>`;
+
+      /* Archive tab: the courses swiped away from the Courses sheet; each one can come back */
+      function archiveScreen() {
+        const list = S.archive || [];
+        const rows = list
+          .map(
+            (c) =>
+              `<div class="arc"><img src="${A(c.icon)}" alt=""><span><b>${esc(c.name)}</b><small>${c.kind === 'full' ? 'Full course' : c.kind === 'demand' ? 'Lesson by lesson' : 'Course'}</small></span><button data-a="restore" data-id="${c.id}">${ic('restore', 18, '#1B8E9F', 2)}Restore</button></div>`
+          )
+          .join('');
+        return `${statusBar()}${header()}<div class="scroll" id="scroll"><div class="arcs">
+    <h2 class="stt">${ic('archive', 24, '#0F172A', 1.8)}Archive</h2>
+    ${list.length ? rows : `<div class="arc-empty">${ic('archive', 36, '#94A3B8', 1.5)}<b>Nothing archived yet</b><p>Swipe a course to the left in your course list to archive it. It will wait here.</p></div>`}
+  </div><div class="menu-pad"></div></div>${menu()}`;
       }
 
       /* ---------- render ---------- */
@@ -7335,8 +7672,10 @@
                             ? membersScreen()
                             : S.scr === 'phome'
                               ? parentHome()
-                              : planScreen();
-        screenEl.innerHTML = html;
+                              : S.scr === 'archive'
+                                ? archiveScreen()
+                                : planScreen();
+        screenEl.innerHTML = html + (S.drawer ? settingsDrawer() : '');
         const newBars = [...screenEl.querySelectorAll(BARS)];
         if (
           newBars.length &&
@@ -7657,20 +7996,40 @@
             pop: null,
             sheet: false,
             stOpen: false,
-            stDetail: false,
             stPre: null,
             stCourse: S.stCourse || S.course,
           });
         },
         stPick: () => set({ stOpen: !S.stOpen }),
+        drawer: () => set({ drawer: true }),
+        billingWeb: () => set({ webAsk: true }),
+        webAskClose: () => set({ webAsk: false }),
+        billingGo: () => {
+          window.open(BILLING_URL, '_blank', 'noopener');
+          set({ webAsk: false });
+        },
+        drawerClose: () => {
+          const d = app.querySelector('.sd'),
+            sc = app.querySelector('.sd-scrim');
+          if (!d) return set({ drawer: false });
+          d.classList.add('out');
+          sc.classList.add('out');
+          setTimeout(() => set({ drawer: false }), 220);
+        },
+        // Profile opens Members: the student's own details, or the parent's family
+        drawerProfile: () => {
+          S.drawer = false;
+          ACT.members();
+        },
+        // Log out: back to the welcome screen
+        logout: () => {
+          S.drawer = false;
+          S.role = 'student';
+          ACT.signup();
+        },
         stKid: (el) => set({ stKid: +el.dataset.i }),
         stPre: (el) => set({ stPre: +el.dataset.i }),
         stPreClose: () => set({ stPre: null }),
-        statsMore: () => {
-          set({ stDetail: true, stOpen: false });
-          const sc = document.getElementById('scroll');
-          if (sc) sc.scrollTop = 0;
-        },
         stCourse: (el) => set({ stCourse: el.dataset.id, stOpen: false }),
         locked: () => toast('Finish lesson 03 to unlock the next lessons'),
         doneNode: (el) => {
@@ -7961,6 +8320,7 @@
           }
           const wrap = el.closest('.cwrap');
           S.archived = { c: S.courses[at], at, was: S.course };
+          S.archive = [S.courses[at]].concat(S.archive || []); // shows on the Archive tab, newest first
           const done = () => {
             set({ courses: list, course: S.course === id ? list[0].id : S.course });
             toast('Course archived', 'undoArchive');
@@ -7972,12 +8332,27 @@
           wrap.style.height = '0px';
           setTimeout(done, 320);
         },
+        archive: () => {
+          stopRec();
+          set({ scr: 'archive', pop: null, sheet: false });
+        },
+        // Restore: the course comes back at the end of the list and opens
+        restore: (el) => {
+          const c = (S.archive || []).find((x) => x.id === el.dataset.id);
+          if (!c) return;
+          S.archive = S.archive.filter((x) => x !== c);
+          S.courses = S.courses.concat([c]);
+          switchCourse(c.id);
+          set({ scr: S.role === 'parent' ? 'phome' : 'plan', pop: null });
+          toast('Course restored');
+        },
         undoArchive: () => {
           const a = S.archived;
           if (!a) return;
           const list = S.courses.slice();
           list.splice(a.at, 0, a.c);
           S.archived = null;
+          S.archive = (S.archive || []).filter((c) => c !== a.c);
           set({ courses: list, course: a.was });
           toast('Course restored');
         },

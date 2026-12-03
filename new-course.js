@@ -284,8 +284,7 @@ function ncCard(id, best, cur, key) {
     d = DESC[id] || '';
   return `<div class="tcard${on ? ' on' : ''}${best ? ' best' : ''}">
     <button class="tpick" role="radio" aria-checked="${on}" data-a="${key}" data-id="${id}">
-      <span class="tbody"><span class="tmeta">${best ? `<em class="bestm">${ic('spark', 12, '#1B8E9F', 2)}Best match</em>` : ''}<em class="gtag">${gradeTag(e)}</em><span>${DN[e[2]]}</span></span><b>${e[1]}</b>${d ? `<span class="desc1">${d}</span>` : ''}</span></button>
-    <button class="tinfo" aria-haspopup="dialog" aria-label="About ${esc(e[1])}" data-a="ncInfo" data-id="${id}">${ic('info', 22, '#1B8E9F', 1.8)}</button></div>`;
+      <span class="tbody"><span class="tmeta">${best ? `<em class="bestm">${ic('spark', 12, '#1B8E9F', 2)}Best match</em>` : ''}<em class="gtag">${gradeTag(e)}</em><span>${DN[e[2]]}</span></span><b>${e[1]}</b>${d ? `<span class="desc1">${d}</span>` : ''}</span></button></div>`;
 }
 function ncTopic() {
   const n = S.nc,
@@ -324,7 +323,7 @@ function ncTopic() {
     <svg ${V} class="r27"><circle cx="280" cy="280" r="193" fill="none" stroke="#77E3E9" stroke-opacity=".8" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 1212.6" style="filter:drop-shadow(0 0 4px rgba(119,227,233,.8))"/></svg>
     <svg ${V} class="r34"><circle class="seg" cx="280" cy="280" r="250" fill="none" stroke="#3ECED8" stroke-opacity=".28" stroke-width="2" stroke-dasharray="24 6 24 6 24 1487"/></svg>
     ${thinking ? '<i class="rip"></i><i class="rip r2"></i>' : ''}</div>`;
-  const box = `<div class="sbox${panel ? ' open' : ''}${thinking ? ' think' : ''}">
+  const box = `<div class="sbox${panel ? ' open' : ''}${thinking ? ' think' : ''}${typing ? ' typed' : ''}">
     <div class="srow"><label for="ncq" class="pre${qVal ? ' sr' : ''}">I want to study</label><input id="ncq" autocomplete="off" placeholder="${esc(NC_RUN.text || 'anything in math\u2026')}" value="${esc(qVal)}" enterkeyhint="go">
       ${hasQ ? `<button class="sic" aria-label="Clear search" data-a="ncClearQ">${ic('x', 20, '#64748B', 2)}</button>` : ''}
       ${typing ? '' : `<button class="sic${n.mode === 'voice' ? ' on' : ''}" aria-label="Say it out loud" aria-pressed="${n.mode === 'voice'}" data-a="ncVoice">${ic('mic', 22, '#1DB1BD', 1.8)}</button><button class="sic${n.mode === 'image' ? ' on' : ''}" aria-label="Search with a photo" aria-pressed="${n.mode === 'image'}" data-a="ncImage">${ic('camera', 22, '#1DB1BD', 1.8)}</button>`}</div>${panel}</div>`;
@@ -348,7 +347,7 @@ function ncTopic() {
       <div class="nc-btns">${btnP('Continue', 'ncBnext', !n.bpick)}</div>${n.info ? ncInfo() : ''}${menu()}`;
   }
   if (list.length) {
-    const PER = 5,
+    const PER = 3, // three results a page, so the page numbers always show above Continue without scrolling
       pages = Math.ceil(list.length / PER),
       pg = Math.min(n.rpage, pages - 1);
     const items = list.slice(pg * PER, pg * PER + PER);
@@ -361,8 +360,8 @@ function ncTopic() {
         : '';
     return `${statusBar()}<div class="nc">${ncWizard()}${box}${photoHead}<div class="tlist" role="radiogroup" aria-label="Topics that match">${cards}</div>
       ${pages > 1 ? `<nav class="pgn" aria-label="Results pages"><span aria-live="polite">${from}–${to} of ${list.length} topics</span><span class="pg"><button aria-label="Previous page" data-a="ncPg" data-p="${pg - 1}" ${pg ? '' : 'disabled'}>${ic('left', 18, '#334155', 2)}</button>${Array.from({ length: pages }, (_, p) => `<button class="${p === pg ? 'on' : ''}" aria-current="${p === pg ? 'page' : 'false'}" data-a="ncPg" data-p="${p}">${p + 1}</button>`).join('')}<button aria-label="Next page" data-a="ncPg" data-p="${pg + 1}" ${pg < pages - 1 ? '' : 'disabled'}>${ic('right', 18, '#334155', 2)}</button></span></nav>` : ''}
-      <button class="browse" data-a="ncBrowse">${ic('grid', 20, '#0F172A', 1.8)}Browse topics</button><div style="height:150px"></div></div>
-      <div class="nc-btns">${btnP('Continue', 'ncNext', !sel)}</div>${n.info ? ncInfo() : ''}${menu()}`;
+<div style="height:190px"></div></div>
+      <div class="nc-btns"><button class="browse" data-a="ncBrowse">${ic('grid', 20, '#0F172A', 1.8)}Browse topics</button>${btnP('Continue', 'ncNext', !sel)}</div>${n.info ? ncInfo() : ''}${menu()}`;
   }
   return `${statusBar()}<div class="nc">${ncWizard()}<div class="stage${compact || panel ? ' top' : ''}${fx('intro') ? ' sintro' : ''}">${panel ? '' : `<h1 class="swelcome">Welcome, ${esc(studentFirst())}</h1>`}
     <div class="sbwrap">${gx}${box}</div>${panel ? '' : '<p class="shint">Finish the sentence: type it, say it, or snap a photo.</p>'}</div></div>${n.info ? ncInfo() : ''}${menu()}`;
@@ -394,7 +393,7 @@ function ncType() {
   ).join('');
   const langs = NC_LANGS.map(
     ([id, l, f, name]) =>
-      `<label class="lang"><input type="radio" name="lang" ${n.lang === id ? 'checked' : ''} data-a="ncLang" data-id="${id}" aria-label="${name}"><span class="rd"></span><img src="${A(f)}" alt="" width="18" height="18"><span>${l}</span></label>`
+      `<label class="lang"><input type="radio" name="lang" ${n.lang === id ? 'checked' : ''} data-a="ncLang" data-id="${id}" aria-label="${name}"><span class="rd"></span><img src="${A(f)}" alt="" width="28" height="28"><span>${l}</span></label>`
   ).join('');
   return `${statusBar()}<div class="nc">${ncWizard()}${ncHead('Select your course type', 'You can’t change this later')}${cards}
     <h3 class="langh">Lesson language</h3><div class="langs" role="radiogroup" aria-label="Lesson language">${langs}</div><div style="height:130px"></div></div>
@@ -814,12 +813,12 @@ Object.assign(ACT, {
   },
   ncPick: (el) => ncSet({ pick: el.dataset.id }),
   ncPg: (el) => ncSet({ rpage: Math.max(0, +el.dataset.p) }),
+  // Continue always opens the chosen topic's details first; "Choose this topic" there moves on
   ncNext: () => {
     const l = ncList();
     const sel = l.includes(S.nc.pick) ? S.nc.pick : l[0];
-    if (sel) ncToTutor(sel);
+    if (sel) ncSet({ info: sel });
   },
-  ncInfo: (el) => ncSet({ info: el.dataset.id }),
   ncInfoClose: () => ncSet({ info: null }),
   ncChooseInfo: () => ncToTutor(S.nc.info),
   ncBrowse: () => {
@@ -845,7 +844,7 @@ Object.assign(ACT, {
   ncDom: (el) => ncSet({ bdom: el.dataset.d, bpick: null }),
   ncBpick: (el) => ncSet({ bpick: el.dataset.id }),
   ncBnext: () => {
-    if (S.nc.bpick) ncToTutor(S.nc.bpick);
+    if (S.nc.bpick) ncSet({ info: S.nc.bpick });
   },
   ncTutor: (el) => ncSet({ tutor: el.dataset.id }),
   ncToType: () => ncSet({ step: 'ctype' }),
@@ -1014,6 +1013,7 @@ app.addEventListener('input', (e) => {
   if (e.target.id !== 'ncq') return;
   const v = e.target.value,
     pos = e.target.selectionStart;
+  e.target.closest('.sbox')?.classList.toggle('typed', !!v.trim()); // the bar slims down as soon as you type
   clearTimeout(ncSettle);
   ncSettle = setTimeout(() => {
     if (S.scr !== 'new' || S.nc.step !== 'topic') return;
