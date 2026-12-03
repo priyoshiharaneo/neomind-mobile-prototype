@@ -3211,10 +3211,20 @@
       .rcov b {
         font-size: 17px;
         line-height: 22px;
-        padding-right: 64px; /* long titles wrap before the minutes tag in the corner */
+        padding-right: 92px; /* long titles wrap before the Next topic tag in the corner */
       }
       .rcov .muted {
         font-size: 13px;
+      }
+      /* the description's first line only, cut with an ellipsis */
+      .rcov .rcd {
+        font-size: 14px;
+        line-height: 20px;
+        color: #64748b;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: left;
       }
       .rcov em {
         position: absolute;
@@ -3582,11 +3592,12 @@
         }
       }
       /* road: the new lesson pops in after its stretch is drawn; the rest of the dashed road fades in */
+      /* slow enough to watch the pill land before its live lesson box opens (addConfirm waits for it) */
       .node.popin {
-        animation: nm-node-pop 0.4s ease-out 0.75s both;
+        animation: nm-node-pop 0.9s ease-out 0.6s both;
       }
       .node.popin.late {
-        animation-delay: 1.1s;
+        animation-delay: 1.5s;
       }
       @keyframes nm-node-pop {
         0% {
@@ -3602,7 +3613,7 @@
         }
       }
       .dashin {
-        animation: nm-fade 0.3s ease-out 1.1s both;
+        animation: nm-fade 0.4s ease-out 1.5s both;
       }
       .node.add.on::after {
         inset: 0;
@@ -7146,7 +7157,7 @@
       ${VK ? lessonPop(nodeAt(VK), VK) : S.pop === 'lesson' && CUR <= rd.count ? lessonPop(cur) : ''}
       ${S.pop === 'add' ? addSheet(c, rd, endP) : ''}
     </div>
-    <div class="menu-pad"></div>
+    <div class="menu-pad"></div>${S.pop === 'add' ? `<div id="apopsp" style="height:${S.apopPad || 0}px"></div>` : ''}
   </div>
   ${menu()}
   ${S.sheet ? courseSheet() : ''}
@@ -7181,7 +7192,7 @@
         const cards = rd.recs
           .map(
             (x, i) =>
-              `<button class="recard${i === 0 ? ' best' : ''}" data-a="addPick" data-id="${x.id}" ${rd.canAdd ? '' : 'disabled'} aria-label="${i === 0 ? 'Suggested. ' : ''}${recKick(c, x)}: ${esc(x.title)}, ${x.dur} minutes">${i === 0 ? `<span class="besttab">${ic('spark', 12, '#fff', 2)}Suggested</span>` : ''}<span class="rcov"><b>${esc(x.title)}</b><em>${recKick(c, x)}</em></span></button>`
+              `<button class="recard${i === 0 ? ' best' : ''}" data-a="addPick" data-id="${x.id}" ${rd.canAdd ? '' : 'disabled'} aria-label="${i === 0 ? 'Suggested. ' : ''}${recKick(c, x)}: ${esc(x.title)}, ${x.dur} minutes">${i === 0 ? `<span class="besttab">${ic('spark', 12, '#fff', 2)}Suggested</span>` : ''}<span class="rcov"><b>${esc(x.title)}</b>${x.desc ? `<small class="rcd">${esc(x.desc)}</small>` : ''}<em>${recKick(c, x)}</em></span></button>`
           )
           .join('');
         return `<div class="scrim" data-a="addClose"></div><div class="isheet addbox apop" ${at} role="dialog" aria-modal="true" aria-labelledby="pk-t">
@@ -7560,11 +7571,19 @@
         const top = road.offsetTop + box.offsetTop,
           bottom = top + box.offsetHeight,
           room = sc.clientHeight - 76; // the navbar floats over the last 76px
+        // the box hangs out of the road, so give the page room to scroll its bottom (Add lesson) above the navbar
+        const sp = document.getElementById('apopsp');
+        if (sp) {
+          const pad = Math.max(0, Math.ceil(bottom + 76 + 16 - sp.offsetTop));
+          sp.style.height = pad + 'px';
+          S.apopPad = pad;
+        }
         const want = Math.max(bottom - room, 0), // just enough for the bottom to clear the navbar
           keepPlus = top - 80; // the + sits just above the box
         // scroll no further than needed (keeps the + when it fits), and never past the box's own top
         let to = Math.max(want, Math.min(sc.scrollTop, keepPlus));
-        to = Math.min(to, top - 8);
+        // a box taller than the room (full description open) scrolls until its buttons clear the navbar
+        if (bottom - top + 8 <= room) to = Math.min(to, top - 8);
         sc.scrollTo({ top: Math.max(0, to), behavior: 'smooth' });
       }
 
@@ -7579,7 +7598,7 @@
         const group = (title, rows) =>
           `<h3 class="sdh">${title}</h3><div class="sdg">${rows.join('')}</div>`;
         return `<div class="sd-scrim" data-a="drawerClose"></div><aside class="sd" role="dialog" aria-modal="true" aria-labelledby="sd-t">
-    <div class="sdtop"><button class="sdbtn" aria-label="Close settings" data-a="drawerClose">${ic('x', 22, '#0F172A', 1.8)}</button><button class="sdbtn" aria-label="Help" data-a="soon">${ic('info', 22, '#0F172A', 1.8)}</button></div>
+    <div class="sdtop"><button class="sdbtn" aria-label="Close settings" data-a="drawerClose">${ic('x', 22, '#0F172A', 1.8)}</button></div>
     <button class="sdme" id="sd-t" data-a="drawerProfile"><span class="pic">${me.img ? `<img src="${A(me.img)}" alt="">` : esc(me.first[0])}</span><span><b>${esc(me.first)} ${esc(me.last)}</b><small>View profile</small></span>${ic('right', 20, '#64748B', 2)}</button>
     <div class="sdscroll">
       <button class="sdacc" data-a="soon"><span>${email}</span><b>Plus</b>${ic('down', 20, '#334155', 2)}</button>
@@ -8123,7 +8142,10 @@
           set({ addPick: el.dataset.id, addFull: false });
           apopInView();
         },
-        addFull: () => set({ addFull: !S.addFull }),
+        addFull: () => {
+          set({ addFull: !S.addFull });
+          apopInView(); // the longer box scrolls up so Add lesson clears the navbar
+        },
         exZoom: () => set({ exZoom: true }),
         exZoomClose: () => set({ exZoom: false }),
         addBack: () => {
@@ -8155,7 +8177,7 @@
               const s2 = document.getElementById('scroll');
               if (s2) s2.scrollTop = Math.max(0, nodeAt(c.cur).y - 165);
             }
-          }, 1400);
+          }, 2600); // the pill pops in from 0.6s to 1.5s, then stays in view for a beat
         },
         // "Search more" (lesson-by-lesson branch): close the box, then the study plan fades into the semantic search
         searchMore: () => {

@@ -696,7 +696,7 @@ function ncStartMic() {
 }
 
 /* ---------- lessons of a topic (lesson-by-lesson branch) ----------
-   Topics with real lesson names use them (NAMED); the rest use the generic lessons. Each has a length, a description and session goals. */
+   Topics with real lesson names use them (NAMED); the rest get lesson names built from the topic. Each has a length, a description and session goals. */
 const GEN_LESSONS = [
   ['intro', 'The big idea', 'What it means and when you use it.'],
   ['practice', 'Step by step', 'Worked examples, solved together.'],
@@ -724,15 +724,56 @@ function lessonPool(tid) {
     });
   }
   // Topics without named lessons: the first lesson carries the topic's own name and description (not "The big idea"),
-  // and the others keep their short names (Step by step, Word problems...) so they don't repeat the first one
+  // and the others get names built from the topic, never the old generic ones (Step by step, Word problems, Common mistakes)
   const e = byId(tid),
-    topic = e ? e[1] : '';
-  return GEN_LESSONS.map(([tpl, title, desc], i) => ({
+    topic = e ? e[1] : 'this topic',
+    // "Rational vs. irrational numbers" -> "rational vs. irrational numbers"; keeps acronyms like "GCF" as they are
+    low = /^[A-Z][a-z]/.test(topic) ? topic[0].toLowerCase() + topic.slice(1) : topic;
+  const OWN = {
+    intro: [topic, DESC[tid] || `What ${low} means and when you use it.`, GEN_GOALS],
+    practice: [
+      `Practice ${low}`,
+      `Work through problems on ${low} with your tutor.`,
+      [
+        `Solve problems on ${low} on your own.`,
+        `Explain each step of your answer.`,
+        `Check your answers as you go.`,
+      ],
+    ],
+    word: [
+      `${topic} in real life`,
+      `See where ${low} shows up in everyday life.`,
+      [
+        `Turn a real situation into a math problem.`,
+        `Pick the information you need.`,
+        `Answer with the right units.`,
+      ],
+    ],
+    mistakes: [
+      `Avoid traps with ${low}`,
+      `Spot the usual errors with ${low} and fix them.`,
+      [
+        `Spot the usual errors with ${low}.`,
+        `Explain why a wrong answer is wrong.`,
+        `Fix the error and solve it again.`,
+      ],
+    ],
+    test: [
+      `Review ${low}`,
+      `Mixed questions on ${low}, like a real test.`,
+      [
+        `Review everything about ${low}.`,
+        `Solve mixed questions on your own.`,
+        `Get ready for a real test.`,
+      ],
+    ],
+  };
+  return GEN_LESSONS.map(([tpl]) => ({
     id: tpl,
-    title: i === 0 && topic ? topic : title,
+    title: OWN[tpl][0],
     dur: LESSON_DUR[tpl],
-    desc: i === 0 && DESC[tid] ? DESC[tid] : desc,
-    goals: GEN_GOALS,
+    desc: OWN[tpl][1],
+    goals: OWN[tpl][2],
   }));
 }
 
