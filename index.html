@@ -6587,8 +6587,65 @@
       .sfrot.turned {
         transform: translate(-50%, -50%) rotate(90deg);
       }
+      /* the slide fills the whole screen; the counter, the X and the arrows float on top of it */
       .sfrot .sfstage {
-        padding: 0 64px 16px;
+        padding: 0;
+      }
+      .sfull .sfrot .sfcard.live {
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        border-radius: 0;
+        padding: 56px 0 72px; /* room under the counter and X, and above the arrows */
+      }
+      /* edge to edge: no inner frame, and every solution step shows (there is room for them) */
+      .sfull .lgrid {
+        border: 0;
+        border-radius: 0;
+      }
+      .sfull .lbox,
+      .sfull .sol {
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+      }
+      .sfull .sol .q,
+      .sfull .sol .q.more {
+        display: block;
+        margin-bottom: 8px;
+      }
+      .sfrot .sfh {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        padding: 10px 12px;
+        pointer-events: none;
+      }
+      .sfrot .sfh span {
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.72);
+        font-size: 14px;
+      }
+      .sfrot .sfh button {
+        pointer-events: auto;
+        background: rgba(15, 23, 42, 0.72);
+      }
+      .sfrot .sfnav {
+        top: auto;
+        bottom: 14px;
+        margin-top: 0;
+        background: rgba(15, 23, 42, 0.72);
+        z-index: 2;
+      }
+      .sfrot .sfnav.l {
+        left: 12px;
+      }
+      .sfrot .sfnav.r {
+        right: 12px;
       }
       .sfrot .sfstage img {
         width: auto;
@@ -7381,10 +7438,10 @@
       const slideAnim = () => (fx('slide') ? (S.slideDir === 'next' ? 'sl-next' : 'sl-prev') : '');
       function slideFull() {
         // Maximised slide: swipe left / right to change slides; a hand shows the swipe for a few seconds, then fades
-        // Horizontal: on a vertical phone the whole view turns 90° (like a video going landscape), so the slide fills the long side
+        // The slide fills the whole screen, upright: stacked on a vertical phone, two columns on a horizontal one; the counter and X float on top
         return `<div class="sfull" id="sfull" role="dialog" aria-modal="true" aria-label="Slides, full screen"><div class="sfrot" id="sfrot">
     <div class="sfh"><span aria-live="polite">${S.slide}/20</span><button aria-label="Exit full screen" data-a="slideMin">${ic('x', 24, '#fff', 2)}</button></div>
-    <div class="sfstage"><div class="sfcard live ${slideAnim()}">${slideCard(true)}</div></div>
+    <div class="sfstage"><div class="sfcard live ${slideAnim()}">${slideCard(app.classList.contains('land'))}</div></div>
     <button class="sfnav l" aria-label="Previous slide" data-a="prev" ${S.slide <= 1 ? 'disabled' : ''}>${ic('left', 28, '#fff', 2)}</button>
     <button class="sfnav r" aria-label="Next slide" data-a="nextSlide" ${S.slide >= 20 ? 'disabled' : ''}>${ic('right', 28, '#fff', 2)}</button>
     ${fx('swipehint') ? `<div class="swipehint" aria-hidden="true"><span class="hand">${ic('hand', 34, '#fff', 1.8)}</span><b>Swipe to change slides</b></div>` : ''}
@@ -7851,31 +7908,25 @@
         v.onpointercancel = up;
       }
 
+      /* the full-screen slide fills the phone (turned 90° on a vertical phone); the phone frame animates between
+         vertical and horizontal, so this runs again on every resize (below) instead of once with the old size */
+      function sizeSlideRot() {
+        const rot = document.getElementById('sfrot');
+        if (!rot) return;
+        const r = app.getBoundingClientRect();
+        rot.style.width = r.width + 'px';
+        rot.style.height = r.height + 'px';
+      }
+      new ResizeObserver(sizeSlideRot).observe(app);
+
       /* ---------- swipe between slides (card view and full screen) ---------- */
       function wireSlideSwipe() {
         const el = document.getElementById('sfull') || document.getElementById('sframe');
         if (!el) return;
-        // Turned view: size it to the phone's long side, and read swipes along the turned slide (down the screen = right on the slide)
-        const rot = document.getElementById('sfrot'),
-          turned = !!rot && !app.classList.contains('land');
-        if (rot) {
-          const r = app.getBoundingClientRect();
-          rot.classList.toggle('turned', turned);
-          rot.style.width = (turned ? r.height : r.width) + 'px';
-          rot.style.height = (turned ? r.width : r.height) + 'px';
-          // The slide is tall, so on a wide screen its text cards and its picture sit side by side, as large as they fit
-          const st = rot.querySelector('.sfstage'),
-            sp = rot.querySelector('.sfsplit');
-          if (st && sp) {
-            const cs = getComputedStyle(st),
-              w = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
-              h = st.clientHeight - parseFloat(cs.paddingBottom);
-            sp.style.height = Math.floor(Math.min(h, (w - 12) / (1330 / 1117 + 1330 / 809))) + 'px';
-          }
-        }
+        sizeSlideRot();
         let x0 = null,
           y0 = 0;
-        el.style.touchAction = turned ? 'none' : 'pan-y';
+        el.style.touchAction = 'pan-y';
         el.onpointerdown = (e) => {
           if (e.target.closest('button')) return;
           x0 = e.clientX;
@@ -7886,7 +7937,6 @@
           let dx = e.clientX - x0,
             dy = e.clientY - y0;
           x0 = null;
-          if (turned) [dx, dy] = [dy, -dx];
           if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
           (dx < 0 ? ACT.nextSlide : ACT.prev)();
         };
