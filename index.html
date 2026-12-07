@@ -6010,7 +6010,7 @@
         text-align: left;
       }
       .sdme:hover {
-        background: #eefdfd;
+        background: #f1f5f9; /* slate light */
       }
       .sdme .pic {
         flex: none;
@@ -6107,7 +6107,7 @@
         text-align: left;
       }
       .sdrow:hover {
-        background: #eefdfd;
+        background: #f1f5f9; /* slate light */
       }
       .sdrow span {
         flex: 1;
@@ -7020,14 +7020,11 @@
         if (!c.kind) return { count: NODES.length, labels: NODES, cur: c.cur || 3, tail: 'trophy' };
         const n = c.lessons.length,
           labels = c.lessons.map((_, i) => String(i + 1).padStart(2, '0'));
-        if (c.kind === 'full')
-          return {
-            count: n,
-            labels,
-            cur: c.cur,
-            tail: 'trophy',
-            allDone: c.cur === n && S.step === 'done',
-          };
+        if (c.kind === 'full') {
+          // the last quiz done: every lesson turns done and the road runs solid to the star
+          const allDone = c.cur === n && S.step === 'done';
+          return { count: n, labels, cur: allDone ? n + 1 : c.cur, tail: 'trophy', allDone };
+        }
         const recs = recsOf(c),
           lastDone = S.step === 'done';
         return {
@@ -7192,7 +7189,7 @@
         // the suggestions pop open under the + pill, so the road grows to fit them
         const H = Math.max(760, endY + 140, S.pop === 'add' ? endP.y + 51 + 470 : 0);
         // Solid up to the last lesson; the stretch to the + stays dashed (lesson-by-lesson branch). A finished course runs solid to the star.
-        const solidTo = rd.tail === 'star' ? rd.count + 1 : Math.min(CUR, rd.count);
+        const solidTo = rd.tail === 'star' || rd.allDone ? rd.count + 1 : Math.min(CUR, rd.count);
         const solid = trackPath(rd.count, solidTo, rd.tail);
         const bubble =
           S.pop === 'lesson' || CUR === 1 || CUR > rd.count

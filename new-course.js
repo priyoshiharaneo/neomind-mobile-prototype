@@ -1019,6 +1019,8 @@ const NC_RUN = { text: '' };
 /* Mic check (homework help) reports back: ready -> the new course opens on its live lesson; back -> previous step */
 function ncMicReady() {
   if (S.scr !== 'new' || S.nc.step !== 'mic') return;
+  // the sign up is over once the course exists: later searches close back to the study plan, not to Who's signing up?
+  if (S.su) S.su.fromStudent = false;
   const e = byId(S.nc.topicId) || ST[0],
     id = 'c' + Date.now();
   const icon = e[2] === 'G' ? 'course-triangles.svg' : 'course-fractions.svg';
