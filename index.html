@@ -3260,6 +3260,110 @@
         margin-left: auto;
         padding: 6px;
       }
+      /* lesson cover placeholder, on the suggestion cards and the lesson preview */
+      .lcov {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 124px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        border: 1px dashed #cbd5e1;
+        background: #f1f5f9;
+        overflow: hidden;
+        box-sizing: border-box;
+      }
+      .lcov-ring {
+        position: absolute;
+        right: -36px;
+        top: -36px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 1.5px solid #e2e8f0;
+      }
+      .lcov-ph {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: #94a3b8;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .lcov em {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        font-style: normal;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #0f172a;
+        color: #fff;
+      }
+      .rcov b {
+        padding-right: 0;
+      }
+      .isheet .lcov {
+        height: 150px;
+        margin: 0 0 14px;
+        border-style: solid;
+        border-color: var(--line);
+      }
+      .isheet .lcov.best {
+        height: 176px;
+        padding-top: 26px;
+      }
+      .lcov-ph svg {
+        width: 22px;
+        height: 22px;
+      }
+      .lcov-ring {
+        width: 90px;
+        height: 90px;
+        right: -30px;
+        top: -30px;
+      }
+      .rcov .lcov em {
+        top: auto;
+      }
+      /* the preview's close button sits on the cover, top right (desktop) */
+      .isheet .lcov ~ .ih > button {
+        position: absolute;
+        top: 28px;
+        right: 28px;
+        z-index: 2;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .isheet .lcov.best ~ .ih > button {
+        top: 54px;
+      }
+      .lcov-tab {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: var(--teal);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+      }
       .locknote {
         display: flex;
         flex-wrap: wrap;
@@ -7225,6 +7329,9 @@
       const exampleOf = (c) =>
         (c && c.tid && typeof EX !== 'undefined' && EX[c.tid]) ||
         'A worked problem you will solve step by step with your tutor.';
+      // Lesson cover in "Add a lesson to your path" (desktop semantic search card): a placeholder until lessons have real covers
+      const lessonCover = (kick, best) =>
+        `<span class="lcov${best ? ' best' : ''}" aria-hidden="true"><i class="lcov-ring"></i>${best ? `<span class="lcov-tab">${ic('spark', 12, '#fff', 2)}Suggested</span>` : ''}<span class="lcov-ph">${EXIMG}Lesson cover</span><em>${kick}</em></span>`;
       function exZoom() {
         return `<div class="exzoom" role="dialog" aria-modal="true" aria-label="Example"><button class="exclose" aria-label="Close" data-a="exZoomClose">${ic('x', 22, '#fff', 2)}</button><div class="eximg big" aria-hidden="true">${EXIMG}Image placeholder</div><p>${esc(exampleOf(course()))}</p></div>`;
       }
@@ -7234,7 +7341,7 @@
         if (S.addPick) {
           const x = c.pool.find((l) => l.id === S.addPick);
           return `<div class="scrim" data-a="addBack"></div><div class="isheet apop" ${at} role="dialog" aria-modal="true" aria-labelledby="cf-t">
-      <div class="ih"><span><span class="kick">${recKick(c, x)}</span><h2 id="cf-t">${esc(x.title)}</h2></span><button aria-label="Close" data-a="addClose">${ic('x', 22, '#0F172A', 1.8)}</button></div>
+      ${lessonCover(recKick(c, x), rd.recs[0] && rd.recs[0].id === x.id)}<div class="ih"><span><h2 id="cf-t">${esc(x.title)}</h2></span><button aria-label="Close" data-a="addClose">${ic('x', 22, '#0F172A', 1.8)}</button></div>
       <div class="iex"><b class="sent">In this lesson</b><p class="idesc">${esc(x.desc || x.title)}</p></div>
       <button class="cfmore" data-a="addFull" aria-expanded="${!!S.addFull}" aria-controls="cf-full">${S.addFull ? 'Show less' : 'Full description'}</button>
       ${S.addFull ? `<div class="cffull" id="cf-full"><b>Goals</b><ul class="goals">${x.goals.map((g) => `<li>${ic('check', 16, '#1B8E9F', 2.4)}${esc(g)}</li>`).join('')}</ul><b>Example</b><button class="eximg" data-a="exZoom" aria-label="Example image placeholder. View full screen">${EXIMG}Image placeholder<span class="exexp" aria-hidden="true">${ic('max', 16, '#fff', 2)}</span></button><p class="extext">${esc(exampleOf(c))}</p></div>` : ''}
@@ -7246,7 +7353,7 @@
         const cards = rd.recs
           .map(
             (x, i) =>
-              `<button class="recard${i === 0 ? ' best' : ''}" data-a="addPick" data-id="${x.id}" ${rd.canAdd ? '' : 'disabled'} aria-label="${i === 0 ? 'Suggested. ' : ''}${recKick(c, x)}: ${esc(x.title)}, ${x.dur} minutes">${i === 0 ? `<span class="besttab">${ic('spark', 12, '#fff', 2)}Suggested</span>` : ''}<span class="rcov"><b>${esc(x.title)}</b>${x.desc ? `<small class="rcd">${esc(x.desc)}</small>` : ''}<em>${recKick(c, x)}</em></span></button>`
+              `<button class="recard${i === 0 ? ' best' : ''}" data-a="addPick" data-id="${x.id}" ${rd.canAdd ? '' : 'disabled'} aria-label="${i === 0 ? 'Suggested. ' : ''}${recKick(c, x)}: ${esc(x.title)}, ${x.dur} minutes">${i === 0 ? `<span class="besttab">${ic('spark', 12, '#fff', 2)}Suggested</span>` : ''}<span class="rcov">${lessonCover(recKick(c, x))}<b>${esc(x.title)}</b>${x.desc ? `<small class="rcd">${esc(x.desc)}</small>` : ''}</span></button>`
           )
           .join('');
         return `<div class="scrim" data-a="addClose"></div><div class="isheet addbox apop" ${at} role="dialog" aria-modal="true" aria-labelledby="pk-t">
