@@ -116,7 +116,6 @@ const ncFresh = () => ({
   settled: false,
   photo: false,
   pick: null,
-  rpage: 0,
   info: null,
   browse: false,
   prevQ: '',
@@ -347,19 +346,12 @@ function ncTopic() {
       <div class="nc-btns">${btnP('Continue', 'ncBnext', !n.bpick)}</div>${n.info ? ncInfo() : ''}${menu()}`;
   }
   if (list.length) {
-    const PER = 3, // three results a page, so the page numbers always show above Continue without scrolling
-      pages = Math.ceil(list.length / PER),
-      pg = Math.min(n.rpage, pages - 1);
-    const items = list.slice(pg * PER, pg * PER + PER);
-    const cards = items.map((id, k) => ncCard(id, pg === 0 && k === 0, sel, 'ncPick')).join('');
-    const from = pg * PER + 1,
-      to = Math.min(pg * PER + PER, list.length);
+    const cards = list.map((id, k) => ncCard(id, k === 0, sel, 'ncPick')).join('');
     const photoHead =
       n.photo && !typing
         ? `<div class="found">${ic('image', 20, '#1B8E9F', 1.8)}<span><b>Found in homework_ch5.jpg</b><br>“Solve for x: 3x + 5 = 2x − 7” and 9 similar problems</span></div>`
         : '';
     return `${statusBar()}<div class="nc">${ncWizard()}${box}${photoHead}<div class="tlist" role="radiogroup" aria-label="Topics that match">${cards}</div>
-      ${pages > 1 ? `<nav class="pgn" aria-label="Results pages"><span aria-live="polite">${from}–${to} of ${list.length} topics</span><span class="pg"><button aria-label="Previous page" data-a="ncPg" data-p="${pg - 1}" ${pg ? '' : 'disabled'}>${ic('left', 18, '#334155', 2)}</button>${Array.from({ length: pages }, (_, p) => `<button class="${p === pg ? 'on' : ''}" aria-current="${p === pg ? 'page' : 'false'}" data-a="ncPg" data-p="${p}">${p + 1}</button>`).join('')}<button aria-label="Next page" data-a="ncPg" data-p="${pg + 1}" ${pg < pages - 1 ? '' : 'disabled'}>${ic('right', 18, '#334155', 2)}</button></span></nav>` : ''}
 <div style="height:190px"></div></div>
       <div class="nc-btns"><button class="browse" data-a="ncBrowse">${ic('grid', 20, '#0F172A', 1.8)}Browse topics</button>${btnP('Continue', 'ncNext', !sel)}</div>${n.info ? ncInfo() : ''}${menu()}`;
   }
@@ -850,10 +842,9 @@ Object.assign(ACT, {
   ncUpload: () => {
     ncClear();
     ncSet({ mode: 'reading', pick: null, browse: false });
-    ncAfter(2200, () => ncSet({ mode: 'type', photo: true, q: '', pick: null, rpage: 0 }));
+    ncAfter(2200, () => ncSet({ mode: 'type', photo: true, q: '', pick: null }));
   },
   ncPick: (el) => ncSet({ pick: el.dataset.id }),
-  ncPg: (el) => ncSet({ rpage: Math.max(0, +el.dataset.p) }),
   // Continue always opens the chosen topic's details first; "Choose this topic" there moves on
   ncNext: () => {
     const l = ncList();
@@ -1065,7 +1056,7 @@ app.addEventListener('input', (e) => {
     ncSet({ settled: true });
     if (had) refocus(p);
   }, 900);
-  ncSet({ q: v, settled: false, pick: null, mode: 'type', browse: false, photo: false, rpage: 0 });
+  ncSet({ q: v, settled: false, pick: null, mode: 'type', browse: false, photo: false });
   refocus(pos); // the list re-renders on every key, so put the caret back
 });
 app.addEventListener('focusin', (e) => {
