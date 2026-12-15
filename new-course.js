@@ -122,8 +122,12 @@ const ncFresh = () => ({
   grade: HOME,
   gradeOpen: false,
   bdom: null,
+  bAll: false,
+  bClusterSeen: false,
   bpick: null,
   topicId: null,
+  lesson: null, // search result picked: { tid, i } (its preview sheet is open)
+  lessonI: 0, // the lesson the new lesson-by-lesson course starts with
   tutor: null,
   ctype: null,
   lang: 'en',
@@ -277,13 +281,13 @@ const btnS = (label, a, back) =>
 const ncHead = (title, sub) => `<h2 class="nch">${title}</h2><p class="ncs">${sub}</p>`;
 
 /* ---------- topic ---------- */
-function ncCard(id, best, cur, key) {
+function ncCard(id, best, cur, key, noDom) {
   const e = byId(id),
     on = id === cur,
     d = DESC[id] || '';
   return `<div class="tcard${on ? ' on' : ''}${best ? ' best' : ''}">
     <button class="tpick" role="radio" aria-checked="${on}" data-a="${key}" data-id="${id}">
-      <span class="tbody"><span class="tmeta">${best ? `<em class="bestm">${ic('spark', 12, '#1B8E9F', 2)}Best match</em>` : ''}<em class="gtag">${gradeTag(e)}</em><span>${DN[e[2]]}</span></span><b>${e[1]}</b>${d ? `<span class="desc1">${d}</span>` : ''}</span></button></div>`;
+      <span class="tbody"><span class="tmeta">${best ? `<em class="bestm">${ic('spark', 12, '#1B8E9F', 2)}Best match</em>` : ''}<em class="gtag">${gradeTag(e)}</em>${noDom ? '' : `<span>${DN[e[2]]}</span>`}</span><b>${e[1]}</b>${d ? `<span class="desc1">${d}</span>` : ''}</span></button></div>`;
 }
 function ncTopic() {
   const n = S.nc,
@@ -323,65 +327,192 @@ function ncTopic() {
     <svg ${V} class="r34"><circle class="seg" cx="280" cy="280" r="250" fill="none" stroke="#3ECED8" stroke-opacity=".28" stroke-width="2" stroke-dasharray="24 6 24 6 24 1487"/></svg>
     ${thinking ? '<i class="rip"></i><i class="rip r2"></i>' : ''}</div>`;
   const box = `<div class="sbox${panel ? ' open' : ''}${thinking ? ' think' : ''}${typing ? ' typed' : ''}">
-    <div class="srow"><label for="ncq" class="pre${qVal ? ' sr' : ''}">I want to study</label><input id="ncq" autocomplete="off" placeholder="${esc(NC_RUN.text || 'anything in math\u2026')}" value="${esc(qVal)}" enterkeyhint="go">
+    <div class="srow"><label for="ncq" class="pre sr">Math topic</label><input id="ncq" autocomplete="off" placeholder="${esc(NC_RUN.text)}" value="${esc(qVal)}" enterkeyhint="go">
       ${hasQ ? `<button class="sic" aria-label="Clear search" data-a="ncClearQ">${ic('x', 20, '#64748B', 2)}</button>` : ''}
       ${typing ? '' : `<button class="sic${n.mode === 'voice' ? ' on' : ''}" aria-label="Say it out loud" aria-pressed="${n.mode === 'voice'}" data-a="ncVoice">${ic('mic', 22, '#1DB1BD', 1.8)}</button><button class="sic${n.mode === 'image' ? ' on' : ''}" aria-label="Search with a photo" aria-pressed="${n.mode === 'image'}" data-a="ncImage">${ic('camera', 22, '#1DB1BD', 1.8)}</button>`}</div>${panel}</div>`;
 
-  if (n.browse) {
-    const doms = ['N', 'RP', 'NS', 'EE', 'A', 'F', 'G', 'SP'].filter((k) =>
-      ST.some((e) => e[3] === n.grade && e[2] === k)
-    );
-    const grades = n.gradeOpen
-      ? `<div class="chips" role="radiogroup" aria-label="Grade">${NC_GRADES.map((g) => `<button role="radio" aria-checked="${g === n.grade}" class="nc-chip${g === n.grade ? ' on' : ''}" data-a="ncGrade" data-g="${g}">${g} grade</button>`).join('')}</div>`
-      : '';
-    const blist = n.bdom
-      ? ST.filter((e) => e[2] === n.bdom && e[3] === n.grade)
-          .map((e) => ncCard(e[0], false, n.bpick, 'ncBpick'))
-          .join('')
-      : '';
-    return `${statusBar()}<div class="nc">${ncWizard()}${box}
-      <h3 class="allg">All <button data-a="ncGradeOpen" aria-expanded="${n.gradeOpen}" aria-label="Grade: ${n.grade} grade. Change grade"><u>${n.grade} grade</u> ${ic(n.gradeOpen ? 'up' : 'down', 20, '#0F172A', 2)}</button> topics</h3>${grades}
-      <div class="chips">${doms.map((k) => `<button class="nc-chip${n.bdom === k ? ' on' : ''}" aria-pressed="${n.bdom === k}" data-a="ncDom" data-d="${k}">${DN[k]}</button>`).join('')}</div>
-      <div class="tlist" role="radiogroup" aria-label="Topics">${blist}</div><div style="height:150px"></div></div>
-      <div class="nc-btns">${btnP('Continue', 'ncBnext', !n.bpick)}</div>${n.info ? ncInfo() : ''}${menu()}`;
-  }
+  if (n.browse) return ncBrowseView();
   if (list.length) {
-    const cards = list.map((id, k) => ncCard(id, k === 0, sel, 'ncPick')).join('');
+    // Search results as lessons (web branch): the lessons of the best-matching topics, best topic first;
+    // in the best topic, lessons whose name has a searched word come first. Picking one opens its preview.
+    const res = ncLessonResults(list);
+    const cards = res
+      .map((r, k) => {
+        const on = n.lesson && n.lesson.tid === r.tid && n.lesson.i === r.i;
+        return `<div class="tcard lres${k === 0 ? ' best' : ''}${on ? ' on' : ''}"><button class="tpick" data-a="ncLesson" data-t="${r.tid}" data-i="${r.i}" aria-label="${esc(r.l.title)}, lesson ${r.i + 1} of ${esc(r.e[1])}">
+      ${lessonCover('Lesson ' + (r.i + 1), false)}<span class="tbody"><span class="tmeta">${k === 0 ? `<em class="bestm">${ic('spark', 12, '#1B8E9F', 2)}Best match</em>` : ''}<em class="gtag">${gradeTag(r.e)}</em><span>${esc(r.e[1])}</span></span><b>${esc(r.l.title)}</b>${r.l.desc ? `<span class="desc1">${esc(r.l.desc)}</span>` : ''}</span></button></div>`;
+      })
+      .join('');
     const photoHead =
       n.photo && !typing
         ? `<div class="found">${ic('image', 20, '#1B8E9F', 1.8)}<span><b>Found in homework_ch5.jpg</b><br>“Solve for x: 3x + 5 = 2x − 7” and 9 similar problems</span></div>`
         : '';
-    return `${statusBar()}<div class="nc">${ncWizard()}${box}${photoHead}<div class="tlist" role="radiogroup" aria-label="Topics that match">${cards}</div>
-<div style="height:190px"></div></div>
-      <div class="nc-btns"><button class="browse" data-a="ncBrowse">${ic('grid', 20, '#0F172A', 1.8)}Browse topics</button>${btnP('Continue', 'ncNext', !sel)}</div>${n.info ? ncInfo() : ''}${menu()}`;
+    return `${statusBar()}<div class="nc">${ncWizard()}${box}${photoHead}<h3 class="srh">Lessons that match <span>· ${res.length} ${res.length === 1 ? 'lesson' : 'lessons'}</span></h3><div class="tlist" role="region" aria-label="Lessons that match">${cards}</div>
+<div style="height:170px"></div></div>
+      <div class="nc-btns"><button class="browse" data-a="ncBrowse">${ic('grid', 20, '#0F172A', 1.8)}Browse topics</button></div>${n.info ? ncInfo() : ''}${n.lesson ? ncLessonSheet() : ''}${menu()}`;
   }
-  return `${statusBar()}<div class="nc">${ncWizard()}<div class="stage${compact || panel ? ' top' : ''}${fx('intro') ? ' sintro' : ''}">${panel ? '' : `<h1 class="swelcome">Welcome, ${esc(studentFirst())}</h1>`}
-    <div class="sbwrap">${gx}${box}</div>${panel ? '' : '<p class="shint">Finish the sentence: type it, say it, or snap a photo.</p>'}</div></div>${n.info ? ncInfo() : ''}${menu()}`;
+  return `${statusBar()}<div class="nc">${ncWizard()}<div class="stage${compact || panel || typing ? ' top' : ''}${fx('intro') ? ' sintro' : ''}">${panel || typing ? '' : `<h1 class="swelcome">Welcome, ${esc(studentFirst())}</h1><p class="ssub">Describe the math topic:</p>`}
+    <div class="sbwrap">${gx}${box}</div>${panel || typing ? '' : '<p class="shint">Type it, say it, or snap a photo.</p>'}</div></div>${n.info ? ncInfo() : ''}${menu()}`;
 }
+/* ---------- browse topics (web branch) ----------
+   Search bar hidden. "All [grade ▾] categories": the math areas as cards first; picking one turns them into
+   tabs (icon above the name, "All" first) over the grade's topics. Continue opens the picked topic. */
+const BICON = {
+  all: 'M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z',
+  N: 'M4 9h16 M4 15h16 M10 3 8 21 M16 3l-2 18',
+  RP: 'M19 5 5 19 M6.5 4a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5 M17.5 15a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5',
+  NS: 'M3 12h4l3 8 4-16h7',
+  EE: 'M8 21s-4-3-4-9 4-9 4-9 M16 3s4 3 4 9-4 9-4 9 M15 9l-6 6 M9 9l6 6',
+  A: 'M5 9h14 M5 15h14',
+  F: 'M22 7 13.5 15.5 8.5 10.5 2 17 M16 7h6v6',
+  G: 'M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z',
+  SP: 'M3 3v16a2 2 0 0 0 2 2h16 M18 17V9 M13 17V5 M8 17v-3',
+};
+const BTAB = { RP: 'Ratios & Proportions', NS: 'Number System' };
+const bIcon = (k, size, color) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${BICON[k]}"/></svg>`;
+function ncBrowseView() {
+  const n = S.nc,
+    inGrade = (e) => n.bAll || e[3] === n.grade;
+  const doms = ['all'].concat(
+    ['N', 'RP', 'NS', 'EE', 'A', 'F', 'G', 'SP'].filter((k) =>
+      ST.some((e) => inGrade(e) && e[2] === k)
+    )
+  );
+  const gName = n.bAll ? 'All grades' : n.grade + ' grade';
+  const grades = n.gradeOpen
+    ? `<button class="bg-scrim" aria-label="Close grade list" data-a="ncGradeOpen"></button><span class="bgrades" role="radiogroup" aria-label="Grade">${[
+        ['all', 'All grades'],
+      ]
+        .concat(NC_GRADES.map((g) => [g, g + ' grade']))
+        .map(([g, label]) => {
+          const on = g === 'all' ? !!n.bAll : !n.bAll && g === n.grade;
+          return `<button role="radio" aria-checked="${on}" class="bgopt${on ? ' on' : ''}" data-a="ncGrade" data-g="${g}"><span>${label}</span>${on ? ic('check', 16, '#1D7381', 2.5) : ''}</button>`;
+        })
+        .join('')}</span>`
+    : '';
+  const head = `<h3 class="allg">${n.bAll ? '' : '<span>All</span>'}<span class="bgw"><button data-a="ncGradeOpen" aria-expanded="${!!n.gradeOpen}" aria-label="Grade: ${gName}. Change grade"><u>${gName}</u>${ic(n.gradeOpen ? 'up' : 'down', 20, '#0F172A', 1.6)}</button>${grades}</span><span>${n.bClusterSeen ? 'topics' : 'categories'}</span></h3>`;
+  let body, btns;
+  if (!n.bClusterSeen) {
+    body = `<div class="bclusters" role="list" aria-label="Math areas">${doms
+      .map((k) => {
+        const c = ST.filter((e) => inGrade(e) && (k === 'all' || e[2] === k)).length;
+        return `<button role="listitem" class="bcluster" data-a="ncCluster" data-d="${k}"><span class="bci">${bIcon(k, 26, '#3ECED8')}</span><span><b>${k === 'all' ? 'All topics' : DN[k]}</b><span>${c} ${c === 1 ? 'topic' : 'topics'}</span></span></button>`;
+      })
+      .join('')}</div><div style="height:120px"></div>`;
+    btns = `<div class="nc-btns">${btnS('Back', 'ncBrowseBack', true)}</div>`;
+  } else {
+    const tabs = `<div class="btabs" role="tablist" aria-label="Math areas">${doms
+      .map((k) => {
+        const on = k === 'all' ? !n.bdom : n.bdom === k;
+        return `<button role="tab" aria-selected="${on}" class="btab${on ? ' on' : ''}" data-a="ncDom" data-d="${k}">${bIcon(k, 20, on ? '#3ECED8' : '#475569')}<span>${k === 'all' ? 'All' : BTAB[k] || DN[k]}</span></button>`;
+      })
+      .join('')}</div>`;
+    const blist = ST.filter((e) => inGrade(e) && (!n.bdom || e[2] === n.bdom))
+      .map((e) => ncCard(e[0], false, n.bpick, 'ncBpick', true))
+      .join('');
+    body = `${tabs}<div class="tlist" role="radiogroup" aria-label="Topics">${blist}</div><div style="height:150px"></div>`;
+    btns = `<div class="nc-btns bbar">${btnS('Back', 'ncBrowseBack', true)}</div>`;
+  }
+  const html = `${statusBar()}<div class="nc">${ncWizard()}${head}${body}</div>${btns}${n.info ? ncInfo() : ''}${n.lesson ? ncLessonSheet() : ''}${menu()}`;
+  // the tab strip is rebuilt on every render: put it back where it was scrolled to
+  const prev = window.afterRender;
+  window.afterRender = () => {
+    if (prev) prev();
+    const bar = document.querySelector('.btabs');
+    if (bar) bar.scrollLeft = ncTabX;
+  };
+  return html;
+}
+// how far the math-area tabs are scrolled, and where to scroll them so the open tab sits in the middle
+let ncTabX = 0;
+app.addEventListener(
+  'scroll',
+  (e) => {
+    if (e.target.classList && e.target.classList.contains('btabs')) ncTabX = e.target.scrollLeft;
+  },
+  true
+);
+const ncTabTarget = (bar) => {
+  const t = bar.querySelector('.btab.on');
+  if (!t) return 0;
+  return Math.max(
+    0,
+    Math.min(
+      bar.scrollWidth - bar.clientWidth,
+      t.offsetLeft + t.offsetWidth / 2 - bar.clientWidth / 2
+    )
+  );
+};
+// The lessons behind the search results: up to 5 matching topics, each with its lessons (the same ones its course builds)
+function ncLessonResults(list) {
+  const words = (S.nc.q || '')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 3);
+  const all = [];
+  list.slice(0, 5).forEach((tid, ti) => {
+    const e = byId(tid);
+    if (!e) return;
+    lessonPool(tid).forEach((l, i) =>
+      all.push({ tid, e, ti, i, l, hit: words.some((w) => l.title.toLowerCase().indexOf(w) >= 0) })
+    );
+  });
+  const lead = (r) => r.ti === 0 && r.hit;
+  return all.filter(lead).concat(all.filter((r) => !lead(r)));
+}
+// A search result's preview (like "Add a lesson"): cover, topic, title, what's in it, goals; Choose this lesson goes on to the tutor
+function ncLessonSheet() {
+  const { tid, i } = S.nc.lesson,
+    e = byId(tid),
+    l = e && lessonPool(tid)[i];
+  if (!l) return '';
+  const over = S.nc.info === tid; // opened from the topic's lessons: it stacks on the topic sheet
+  return `<div class="isheet-scrim${over ? ' over' : ''}" data-a="ncLessonClose"></div><div class="isheet${over ? ' stacked' : ''}" role="dialog" aria-modal="true" aria-labelledby="ls-t">
+    ${over ? `<button class="ls-back" data-a="ncLessonClose">${ic('left', 18, '#1B8E9F', 2.2)}Back to lessons</button>` : ''}${lessonCover('Lesson ' + (i + 1), false)}<div class="ih"><span><span class="tmeta"><em class="gtag">${gradeTag(e)}</em><span>${esc(e[1])}</span></span><h2 id="ls-t">${esc(l.title)}</h2></span><button aria-label="Close" data-a="ncLessonClose">${ic('x', 22, '#0F172A', 1.8)}</button></div>
+    <div class="iex"><b class="sent">In this lesson</b><p class="idesc">${esc(l.desc || l.title)}</p></div>
+    <b class="lsg">Goals</b><ul class="goals">${l.goals.map((g) => `<li>${ic('check', 16, '#1B8E9F', 2.4)}${esc(g)}</li>`).join('')}</ul>
+    ${btnP('Choose this lesson', 'ncChooseLesson', false, false)}</div>`;
+}
+let ncTopicScroll = 0,
+  ncClosing = false,
+  ncCalm = false;
 function ncInfo() {
+  // Topic sheet (web branch): what the topic is, then "Lessons in this topic"; a lesson opens its preview to choose it
   const e = byId(S.nc.info);
   if (!e) return '';
-  return `<div class="isheet-scrim" data-a="ncInfoClose"></div><div class="isheet" role="dialog" aria-modal="true" aria-labelledby="info-title">
+  const ls = lessonPool(e[0]);
+  return `<div class="isheet-scrim${S.nc.lesson || ncCalm ? ' still' : ''}" data-a="ncInfoClose"></div><div class="isheet itopic${S.nc.lesson ? ' behind' : ncCalm ? ' calm' : ''}" role="dialog"${S.nc.lesson ? ' aria-hidden="true"' : ''} aria-modal="true" aria-labelledby="info-title">
     <div class="ih"><span><span class="tmeta"><em class="gtag">${gradeTag(e)}</em><span>${DN[e[2]]}</span></span><h2 id="info-title">${e[1]}</h2></span><button aria-label="Close" data-a="ncInfoClose">${ic('x', 22, '#0F172A', 1.8)}</button></div>
     <p>${DESC[e[0]] || ''}</p>${EX[e[0]] ? `<div class="iex"><b>Example</b><span>${EX[e[0]]}</span></div>` : ''}
-    ${btnP('Choose this topic', 'ncChooseInfo', false, false)}</div>`;
+    <div class="ilbox"><h3>Lessons in this topic <span>· ${ls.length} ${ls.length === 1 ? 'lesson' : 'lessons'}</span></h3><ol aria-label="Lessons in this topic">${ls
+      .map(
+        (l, i) =>
+          `<li><button class="ilrow" data-a="ncLesson" data-t="${e[0]}" data-i="${i}">${lessonCover('Lesson ' + (i + 1), false)}<span><b>${esc(l.title)}</b>${l.desc ? `<span>${esc(l.desc)}</span>` : ''}</span></button></li>`
+      )
+      .join('')}</ol></div></div>`;
 }
 
 /* ---------- tutor + course type ---------- */
 function ncTutor() {
   const n = S.nc;
-  const cards = NC_TUTORS.map(
-    ([id, name, role, img]) =>
-      `<button class="tut${n.tutor === id ? ' on' : ''}" data-a="ncTutor" data-id="${id}" aria-pressed="${n.tutor === id}"><span class="tav" aria-hidden="true"><i style="${tutorFace(id, img)}"></i></span><span class="tinfo2"><b>${name}</b><em>${role}</em></span></button>`
-  ).join('');
+  // Free plan: only Lily; Kayla and Bert carry the Plus tag and open the paywall
+  const cards = NC_TUTORS.map(([id, name, role, img]) => {
+    const locked = isFree() && id !== 'lily';
+    return locked
+      ? `<button class="tut tut-lock" data-a="paywall" data-why="tutor" aria-label="${name}, available on paid plans"><span class="tav" aria-hidden="true"><i style="${tutorFace(id, img)}"></i></span><span class="tinfo2"><b>${name}</b><em>${role}</em>${plusTag()}</span></button>`
+      : `<button class="tut${n.tutor === id ? ' on' : ''}" data-a="ncTutor" data-id="${id}" aria-pressed="${n.tutor === id}"><span class="tav" aria-hidden="true"><i style="${tutorFace(id, img)}"></i></span><span class="tinfo2"><b>${name}</b><em>${role}</em></span></button>`;
+  }).join('');
   return `${statusBar()}<div class="nc">${ncWizard()}${ncHead('Choose your tutor', 'To guide you in the live lesson')}<div class="tuts">${cards}</div><div style="height:120px"></div></div>
     <div class="nc-btns row">${btnS('Back', 'ncBack', true)}${btnP('Next', 'ncToType', !n.tutor)}</div>${menu()}`;
 }
 function ncType() {
   const n = S.nc;
-  const cards = NC_CT.map(
-    ([id, title, sub, img, rec]) =>
-      `<button class="ctype${n.ctype === id ? ' on' : ''}" data-a="ncCtype" data-id="${id}" aria-pressed="${n.ctype === id}">${rec ? `<em class="rec">${ic('plus', 12, '#1B8E9F', 2.4)}Recommended</em>` : ''}<img src="${A(img)}" alt=""><b>${title}</b><span>${sub}</span></button>`
+  // Free plan: Full course is for paid plans (as on the web branch): Paid plans tag, and a tap opens the paywall
+  const cards = NC_CT.map(([id, title, sub, img, rec]) =>
+    isFree() && id === 'full'
+      ? `<button class="ctype ct-lock" data-a="paywall" data-why="full" aria-label="${title}, available on paid plans"><span class="ptag ct-tag">${ic('lock', 12, '#334155', 2.4)}Paid plans</span><img src="${A(img)}" alt=""><b>${title}</b><span>${sub}</span></button>`
+      : `<button class="ctype${n.ctype === id ? ' on' : ''}" data-a="ncCtype" data-id="${id}" aria-pressed="${n.ctype === id}">${rec && !isFree() ? `<em class="rec">${ic('plus', 12, '#1B8E9F', 2.4)}Recommended</em>` : ''}<img src="${A(img)}" alt=""><b>${title}</b><span>${sub}</span></button>`
   ).join('');
   const langs = NC_LANGS.map(
     ([id, l, f, name]) =>
@@ -820,7 +951,15 @@ Object.assign(ACT, {
   ncNoop: () => {},
   ncClearQ: () => {
     ncClear();
-    ncSet({ q: '', pick: null, mode: 'type', photo: false, browse: false, settled: false });
+    ncSet({
+      q: '',
+      pick: null,
+      lesson: null,
+      mode: 'type',
+      photo: false,
+      browse: false,
+      settled: false,
+    });
     const i = document.getElementById('ncq');
     if (i) i.focus();
   },
@@ -846,18 +985,58 @@ Object.assign(ACT, {
   },
   ncPick: (el) => ncSet({ pick: el.dataset.id }),
   // Continue always opens the chosen topic's details first; "Choose this topic" there moves on
+  // Enter in the search opens the first matching lesson's preview
   ncNext: () => {
-    const l = ncList();
-    const sel = l.includes(S.nc.pick) ? S.nc.pick : l[0];
-    if (sel) ncSet({ info: sel });
+    const r = ncLessonResults(ncList())[0];
+    if (r) ncSet({ lesson: { tid: r.tid, i: r.i } });
   },
   ncInfoClose: () => ncSet({ info: null }),
-  ncChooseInfo: () => ncToTutor(S.nc.info),
+  // Browse topics: a topic starts with its first lesson
+  ncChooseInfo: () => {
+    S.nc.lessonI = 0;
+    ncToTutor(S.nc.info);
+  },
+  // Search results: a lesson opens its preview; Choose this lesson starts the course with it
+  ncLesson: (el) => {
+    const sh = document.querySelector('.isheet.itopic');
+    ncTopicScroll = sh ? sh.scrollTop : 0;
+    ncSet({ lesson: { tid: el.dataset.t, i: +el.dataset.i } });
+    const back = document.querySelector('.isheet.itopic'); // keep the topic where it was, behind the lesson
+    if (back) back.scrollTop = ncTopicScroll;
+  },
+  // closing runs the opening in reverse: the lesson slides down while the topic sheet comes forward, then the state updates
+  ncLessonClose: () => {
+    const done = () => {
+      ncCalm = true; // the topic sheet is already in place: no slide-in on this render
+      ncSet({ lesson: null });
+      ncCalm = false;
+      const sh = document.querySelector('.isheet.itopic');
+      if (sh) sh.scrollTop = ncTopicScroll;
+    };
+    const top = document.querySelector('.isheet.stacked'),
+      back = document.querySelector('.isheet.itopic.behind'),
+      scrim = document.querySelector('.isheet-scrim.over');
+    if (!top || ncClosing || matchMedia('(prefers-reduced-motion: reduce)').matches)
+      return ncClosing ? null : done();
+    ncClosing = true;
+    const o = { duration: 380, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' };
+    top.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], o);
+    if (scrim) scrim.animate([{ opacity: 1 }, { opacity: 0 }], o);
+    if (back)
+      back.animate([{ transform: 'translateY(-10px) scale(0.92)' }, { transform: 'none' }], o);
+    setTimeout(() => {
+      ncClosing = false;
+      done();
+    }, 380);
+  },
+  ncChooseLesson: () => {
+    const { tid, i } = S.nc.lesson;
+    S.nc.lessonI = i;
+    S.nc.lesson = null;
+    ncToTutor(tid);
+  },
   ncBrowse: () => {
     ncClear();
-    const l = ncList();
-    const sel = l.includes(S.nc.pick) ? S.nc.pick : l[0];
-    const e = sel ? byId(sel) : null;
     ncSet({
       browse: true,
       mode: 'type',
@@ -866,15 +1045,135 @@ Object.assign(ACT, {
       photo: false,
       q: '',
       pick: null,
+      lesson: null,
       gradeOpen: false,
-      bdom: e && e[3] === S.nc.grade ? e[2] : S.nc.bdom,
+      bdom: null,
       bpick: null,
     });
   },
+  ncBrowseBack: () =>
+    ncSet({
+      browse: false,
+      q: S.nc.prevQ || '',
+      photo: !!S.nc.prevPhoto,
+      settled: true,
+      gradeOpen: false,
+    }),
+  // FTU (web branch): the area cards morph into their places as tabs: each card's box shrinks onto its tab
+  // while the icon and name glide over, then the topics list fades in
+  ncCluster: (el) => {
+    const from = [...document.querySelectorAll('.bcluster')].map((c) => c.getBoundingClientRect());
+    ncSet({ bdom: el.dataset.d === 'all' ? null : el.dataset.d, bpick: null, bClusterSeen: true });
+    const nc = document.querySelector('.nc'),
+      bar = document.querySelector('.btabs');
+    if (!nc || !bar) return;
+    const X = ncTabTarget(bar); // the strip ends scrolled so the picked area shows (the last ones sit off to the right)
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bar.scrollLeft = X;
+      return;
+    }
+    const box = nc.getBoundingClientRect(),
+      k = nc.offsetWidth / box.width || 1, // the phone frame may be scaled on desktop
+      loc = (r) => ({
+        l: (r.left - box.left) * k,
+        t: (r.top - box.top) * k + nc.scrollTop,
+        w: r.width * k,
+        h: r.height * k,
+      });
+    const ease = 'cubic-bezier(.2,.8,.2,1)',
+      D = 640,
+      tabs = [...bar.querySelectorAll('.btab')];
+    bar.style.overflowX = 'visible'; // let the tabs travel outside the strip while they move
+    tabs.forEach((t, i) => {
+      const a = from[i],
+        r = t.getBoundingClientRect();
+      if (!a || !r.width) return;
+      const A0 = loc(a),
+        R = loc(r),
+        delay = i * 30;
+      const g = document.createElement('div');
+      g.className = 'bghost';
+      nc.appendChild(g);
+      g.animate(
+        [
+          {
+            left: A0.l + 'px',
+            top: A0.t + 'px',
+            width: A0.w + 'px',
+            height: A0.h + 'px',
+            opacity: 1,
+          },
+          { opacity: 0.9, offset: 0.55 },
+          {
+            left: R.l - X + 'px',
+            top: R.t + 'px',
+            width: R.w + 'px',
+            height: R.h + 'px',
+            opacity: 0,
+            borderRadius: '10px',
+          }, // where the tab ends once the strip is scrolled
+        ],
+        { duration: D, delay, easing: ease, fill: 'both' }
+      ).onfinish = () => g.remove();
+      t.style.position = 'relative';
+      t.style.zIndex = '1';
+      t.animate(
+        [
+          {
+            transform: `translate(${(A0.l + A0.w / 2 - (R.l + R.w / 2)) / k}px,${(A0.t + A0.h / 2 - (R.t + R.h / 2)) / k}px)`,
+            opacity: 0,
+          },
+          { opacity: 1, offset: 0.45 },
+          { transform: `translateX(${-X}px)`, opacity: 1 },
+        ],
+        { duration: D, delay, easing: ease, fill: 'both' }
+      );
+    });
+    setTimeout(
+      () => {
+        // hand over from the animation to the real scroll in the same frame, so nothing moves
+        bar.style.overflowX = '';
+        bar.scrollLeft = X;
+        ncTabX = X;
+        tabs.forEach((t) => {
+          t.getAnimations().forEach((an) => an.cancel());
+          t.style.zIndex = '';
+        });
+      },
+      D + tabs.length * 30 + 40
+    );
+    const list = document.querySelector('.tlist[aria-label="Topics"]');
+    if (list)
+      list.animate(
+        [
+          { opacity: 0, transform: 'translateY(12px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        {
+          duration: 480,
+          delay: 340,
+          easing: ease,
+          fill: 'backwards',
+        }
+      );
+  },
   ncGradeOpen: () => ncSet({ gradeOpen: !S.nc.gradeOpen }),
-  ncGrade: (el) => ncSet({ grade: el.dataset.g, gradeOpen: false, bdom: null, bpick: null }),
-  ncDom: (el) => ncSet({ bdom: el.dataset.d, bpick: null }),
-  ncBpick: (el) => ncSet({ bpick: el.dataset.id }),
+  ncGrade: (el) =>
+    ncSet(
+      el.dataset.g === 'all'
+        ? { bAll: true, gradeOpen: false, bdom: null, bpick: null }
+        : { bAll: false, grade: el.dataset.g, gradeOpen: false, bdom: null, bpick: null }
+    ),
+  ncDom: (el) => {
+    ncSet({ bdom: el.dataset.d === 'all' ? null : el.dataset.d, bpick: null });
+    const bar = document.querySelector('.btabs');
+    if (bar)
+      bar.scrollTo({
+        left: ncTabTarget(bar),
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+  },
+  ncBpick: (el) => ncSet({ bpick: el.dataset.id, info: el.dataset.id }),
   ncBnext: () => {
     if (S.nc.bpick) ncSet({ info: S.nc.bpick });
   },
@@ -958,7 +1257,7 @@ Object.assign(ACT, {
           tutor: S.nc.tutor || 'lily',
           kind,
           pool,
-          lessons: kind === 'full' ? pool.slice(0, 5) : [pool[0]],
+          lessons: kind === 'full' ? pool.slice(0, 5) : [pool[S.nc.lessonI] || pool[0]],
         },
       ]);
       switchCourse(id);
@@ -968,21 +1267,21 @@ Object.assign(ACT, {
   ncCalRes: () => set({ scr: 'calres', pop: null }),
 });
 
-/* Placeholder that types and erases example phrases (desktop semantic search / lesson-by-lesson branch, 60 ms per letter).
-   It updates the input's placeholder directly, so nothing re-renders; it pauses while the student has typed something. */
+/* Placeholder that types and erases (web branch examples, 60 ms per letter). "Describe the math topic" sits under
+   the welcome. It updates the input's placeholder directly, so nothing re-renders; it pauses while the student has typed something. */
 const NC_RUN = { text: '' };
 (() => {
   const P = [
-    'the x on both sides thing',
-    'the pythagorean theorem',
-    'exponents for my test',
-    'how to find the slope',
-    'scientific notation',
+    'Ratios, proportions & percentages',
+    'The Pythagorean theorem',
+    'Area & volume of 3D solids',
+    'Quadratic equations',
+    'Exponential & logarithmic functions',
   ];
   let i = 0,
     n = 0,
     dir = 1,
-    hold = 0;
+    hold = 8;
   setInterval(() => {
     if (S.scr !== 'new' || S.nc.step !== 'topic' || S.nc.q || S.nc.mode === 'voice') return;
     const p = P[i];
@@ -994,16 +1293,16 @@ const NC_RUN = { text: '' };
     if (n >= p.length) {
       n = p.length;
       dir = -1;
-      hold = 24;
+      hold = 40;
     } else if (n <= 0) {
       n = 0;
       dir = 1;
       i = (i + 1) % P.length;
-      hold = 4;
+      hold = 8;
     }
     NC_RUN.text = p.slice(0, n);
     const el = document.getElementById('ncq');
-    if (el) el.placeholder = NC_RUN.text || 'anything in math\u2026';
+    if (el) el.placeholder = NC_RUN.text;
   }, 60);
 })();
 
@@ -1029,7 +1328,7 @@ function ncMicReady() {
       tutor: S.nc.tutor || 'lily',
       kind,
       pool,
-      lessons: kind === 'full' ? pool.slice(0, 5) : [pool[0]],
+      lessons: kind === 'full' ? pool.slice(0, 5) : [pool[S.nc.lessonI] || pool[0]],
     },
   ]);
   switchCourse(id);
@@ -1047,7 +1346,9 @@ app.addEventListener('input', (e) => {
   if (e.target.id !== 'ncq') return;
   const v = e.target.value,
     pos = e.target.selectionStart;
-  e.target.closest('.sbox')?.classList.toggle('typed', !!v.trim()); // the bar slims down as soon as you type
+  // FLIP: where the bar is now, so it can glide (and slim down) to where the new render puts it, in one move
+  const b0 = e.target.closest('.sbox')?.getBoundingClientRect(),
+    h0 = e.target.closest('.srow')?.offsetHeight;
   clearTimeout(ncSettle);
   ncSettle = setTimeout(() => {
     if (S.scr !== 'new' || S.nc.step !== 'topic') return;
@@ -1058,7 +1359,26 @@ app.addEventListener('input', (e) => {
   }, 900);
   ncSet({ q: v, settled: false, pick: null, mode: 'type', browse: false, photo: false });
   refocus(pos); // the list re-renders on every key, so put the caret back
+  ncGlide(b0, h0);
 });
+function ncGlide(b0, h0) {
+  const box = document.querySelector('.nc .sbox'),
+    row = box && box.querySelector('.srow');
+  if (!b0 || !box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const b1 = box.getBoundingClientRect(),
+    dy = b0.top - b1.top;
+  const o = { duration: 420, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' };
+  if (Math.abs(dy) > 1)
+    (box.closest('.sbwrap') || box).animate(
+      [{ transform: `translateY(${dy}px)` }, { transform: 'none' }],
+      o
+    );
+  if (row && h0 && Math.abs(h0 - row.offsetHeight) > 1) {
+    row.style.transition = 'none';
+    row.animate([{ height: h0 + 'px' }, { height: row.offsetHeight + 'px' }], o);
+    requestAnimationFrame(() => (row.style.transition = ''));
+  }
+}
 app.addEventListener('focusin', (e) => {
   if (e.target.id === 'ncq' && S.nc.browse) {
     ncSet({

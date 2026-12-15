@@ -1471,6 +1471,27 @@
           transform 0.15s,
           box-shadow 0.15s;
       }
+      /* Free plan: Kayla and Bert are on Plus */
+      .tcard.lock img,
+      .tcard.lock .tinfo b,
+      .tcard.lock .tinfo small {
+        opacity: 0.5;
+      }
+      .tcard.lock .ptag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        width: fit-content;
+        height: 22px;
+        margin-top: 6px;
+        padding: 0 9px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+      }
       .tcard:hover {
         transform: translateY(-2px);
         box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
@@ -4323,6 +4344,7 @@
         ticket:
           '<path d="M15 5v2"/><path d="M15 11v2"/><path d="M15 17v2"/><path d="M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z"/>',
         clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+        lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
         door: '<path d="M13 4h3a2 2 0 0 1 2 2v1"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.56v16.157a.5.5 0 0 1-.61.488l-4.39-1.098A2 2 0 0 1 6.5 18.17V5.83a2 2 0 0 1 1.5-1.94l4.39-1.097a.5.5 0 0 1 .61.488Z"/><path d="m17 11 4-4"/><path d="M21 11V7h-4"/>',
         gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
         ccoff:
@@ -4902,6 +4924,15 @@
         },
       ];
       const tutorOf = (id) => TUTORS.find((t) => t.id === id) || TUTORS[0];
+      // Plan from the mobile app (feature fencing): Free only has Lily; Kayla and Bert are on Plus
+      const FREE_PLAN = (() => {
+        try {
+          return localStorage.getItem('neomind.mobile.plan') !== 'plus';
+        } catch (e) {
+          return true;
+        }
+      })();
+      const tutorLocked = (id) => FREE_PLAN && id !== 'lily';
       const mkStore = (area) => ({
         get(k) {
           try {
@@ -4951,7 +4982,7 @@
         att: null,
         voice: 'idle',
         heard: '',
-        tutorId: store.get('hw-tutor') || 'kayla',
+        tutorId: FREE_PLAN ? 'lily' : store.get('hw-tutor') || 'kayla',
         pending: null,
         rate: +(store.get('hw-rate') || 1),
         subs: true,
@@ -5033,6 +5064,10 @@
       function viewTutor() {
         return `<section class="hero"><h1>Choose your tutor</h1><p>You can change this any time.</p></section>
     <div class="tutors" role="radiogroup" aria-label="Tutors">${TUTORS.map((t) => {
+      if (tutorLocked(t.id))
+        return `<div class="tcard lock" role="radio" aria-checked="false" aria-disabled="true" aria-label="${t.name}, available on paid plans" tabindex="0" data-act="lockedTutor" data-v="${t.id}">
+        <div class="tinfo"><b>${t.name}</b><small>${t.vibe}</small><span class="ptag">${I('lock', 12, '#334155', 2.4)}Paid plans</span></div>
+        <img src="${t.img}" alt=""></div>`;
       const on = S.tutorId === t.id;
       return `<div class="tcard ${on ? 'on' : ''}" role="radio" aria-checked="${on}" tabindex="0" data-act="pickTutor" data-v="${t.id}">
         <div class="tinfo"><b>${t.name}</b><small>${t.vibe}</small></div>
@@ -6785,6 +6820,11 @@
         if (S.pop && !['pop', 'talkMode', 'micMenu', 'micPick'].includes(b.dataset.act)) S.pop = ''; // answering resumes a paused session
         switch (b.dataset.act) {
           /* tutor pick */
+          case 'lockedTutor': {
+            const n = tutorOf(v).name;
+            toast(`${n} is available on paid plans. Free includes Lily.`);
+            break;
+          }
           case 'pickTutor':
             S.tutorId = v;
             render();
@@ -7346,7 +7386,7 @@
       }
       if (LESSON_MIC) {
         const tq = qs.get('tutor');
-        if (tq && TUTORS.some((t) => t.id === tq)) S.tutorId = tq;
+        if (tq && TUTORS.some((t) => t.id === tq) && !tutorLocked(tq)) S.tutorId = tq;
         micCheck(
           { title: qs.get('title') || '' },
           () => toHost('ready'),
@@ -7371,7 +7411,7 @@
         const L = parseList(qs.get('hw')),
           tq = qs.get('tutor');
         const go = (cfg) => {
-          if (tq && TUTORS.some((t) => t.id === tq)) {
+          if (tq && TUTORS.some((t) => t.id === tq) && !tutorLocked(tq)) {
             S.tutorId = tq;
             store.set('hw-tutor', tq);
             micCheck(

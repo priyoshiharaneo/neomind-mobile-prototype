@@ -704,6 +704,9 @@
         position: absolute;
         right: 0;
       }
+      .res-h .ptag svg {
+        position: static; /* the Plus tag's lock stays inside its tag, not on the chevron */
+      }
       .res-g {
         display: flex;
         justify-content: space-between;
@@ -738,6 +741,47 @@
       .res-g button.off img {
         opacity: 0.55;
         filter: grayscale(0.4);
+      }
+      .res-g button {
+        position: relative;
+      }
+      .res-g .ri.dis {
+        position: relative;
+      }
+      .res-g .ri.dis::before {
+        content: '';
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      }
+      .res-g button.off .ri.dis img {
+        position: relative;
+        opacity: 1;
+        filter: none;
+        width: 54px;
+        height: auto;
+      }
+      .res-g .ri.dis img.dis-slides {
+        width: 58px;
+      }
+      .res-g .ri.dis img.dis-sharpen {
+        width: auto;
+        height: 56px;
+      }
+      .res-g .rlock {
+        position: absolute;
+        top: 0;
+        right: 4px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       /* course sheet */
       .sheet-scrim {
@@ -1740,7 +1784,7 @@
         flex: none;
         font-weight: 600;
         color: var(--teal-dd);
-        font-size: 16px;
+        font-size: 14px;
       }
       .srow input {
         flex: 1;
@@ -1748,7 +1792,7 @@
         border: none;
         outline: none;
         font:
-          16px 'DM Sans',
+          18px 'DM Sans',
           sans-serif;
         color: var(--ink);
         background: transparent;
@@ -1920,6 +1964,143 @@
         gap: 12px;
         margin-top: 18px;
       }
+      /* Browse topics (web branch): grade menu, math-area cards, then tabs over the topics */
+      .allg .bgw {
+        position: relative;
+        display: inline-flex;
+      }
+      .allg .bgw > button u {
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1.5px;
+      }
+      .bg-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 19;
+        background: transparent;
+      }
+      .bgrades {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 200px;
+        padding: 6px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+        animation: fade 0.15s ease-out;
+      }
+      .allg .bgopt {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 40px;
+        padding: 0 10px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 400;
+        text-align: left;
+      }
+      .allg .bgopt span {
+        flex: 1;
+      }
+      .allg .bgopt.on {
+        border-color: #94a3b8;
+        font-weight: 600;
+      }
+      .bclusters {
+        display: grid;
+        gap: 12px;
+      }
+      .bcluster {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+        text-align: left;
+      }
+      .bcluster .bci {
+        flex: none;
+        width: 32px;
+        display: flex;
+        justify-content: center;
+      }
+      .bcluster > span:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        font-size: 13px;
+        color: #64748b;
+      }
+      .bcluster b {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #0f172a;
+      }
+      .btabs {
+        position: relative;
+        display: flex;
+        gap: 4px;
+        margin: 0 -16px;
+        padding: 0 16px;
+        overflow-x: auto;
+        border-bottom: 1px solid #e2e8f0;
+        scrollbar-width: none;
+      }
+      .btab {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        min-width: 84px;
+        max-width: 112px;
+        padding: 8px 6px 10px;
+        margin-bottom: -1px;
+        border-bottom: 3px solid transparent;
+        font-size: 13px;
+        line-height: 1.25;
+        font-weight: 500;
+        color: #475569;
+      }
+      .btab span {
+        display: flex;
+        align-items: center;
+        min-height: 2.5em;
+        text-align: center;
+        text-wrap: balance;
+      }
+      .btab.on {
+        border-bottom-color: #3eced8;
+        color: #0f172a;
+        font-weight: 600;
+      }
+      .bghost {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+        box-sizing: border-box;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+      }
+      .nc-btns.bbar {
+        background: var(--bg);
+      }
       /* Browse topics sits right above Continue, pinned with it */
       .browse {
         display: flex;
@@ -2088,6 +2269,18 @@
         font-style: normal;
         font-size: 12px;
         font-weight: 600;
+      }
+      /* Free plan: Full course locked */
+      .ctype.ct-lock img,
+      .ctype.ct-lock b,
+      .ctype.ct-lock > span:not(.ptag) {
+        opacity: 0.5;
+      }
+      .ctype .ct-tag {
+        position: absolute;
+        top: -12px;
+        left: 14px;
+        height: 24px;
       }
       .langh {
         text-align: center;
@@ -2520,6 +2713,33 @@
         color: #334155;
         font-weight: 500;
       }
+      /* search results as lessons (web branch): count heading, lesson cards with a cover */
+      .srh {
+        margin: 18px 0 2px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .srh span {
+        font-weight: 400;
+        color: var(--slate);
+      }
+      .tcard.lres .tpick {
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 12px 14px;
+      }
+      .tcard.lres .lcov {
+        height: 112px;
+      }
+      .tcard.lres .tbody {
+        width: 100%;
+      }
+      .lsg {
+        display: block;
+        margin: 14px 0 6px;
+        font-size: 15px;
+      }
       .found {
         display: flex;
         gap: 10px;
@@ -2572,6 +2792,132 @@
         padding: 22px 20px 28px;
         animation: up 0.2s ease-out;
         box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.15);
+      }
+      /* a lesson opened from a topic stacks on it: the topic sheet steps back (smaller, dimmed, its top still showing)
+         and the lesson sheet comes up over it with a way back */
+      .isheet-scrim.still {
+        animation: none;
+      }
+      .isheet.itopic.behind {
+        z-index: 40;
+        overflow: hidden;
+        transform-origin: 50% 0;
+        transform: translateY(-10px) scale(0.92);
+        animation: sheet-back 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      @keyframes sheet-back {
+        from {
+          transform: none;
+        }
+      }
+      .isheet.itopic.calm {
+        animation: none;
+      }
+      .isheet-scrim.over {
+        z-index: 40;
+        background: rgba(15, 23, 42, 0.3);
+        animation: fade 0.45s ease;
+      }
+      .isheet.stacked {
+        z-index: 42;
+        animation: sheet-up 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      @keyframes sheet-up {
+        from {
+          transform: translateY(100%);
+        }
+      }
+      /* lesson sheet: room between the goals and Choose this lesson */
+      .isheet .goals + .nc-p {
+        margin-top: 28px;
+      }
+      .ls-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        max-width: calc(100% - 56px);
+        min-height: 36px;
+        margin: -8px 0 8px -4px;
+        padding: 0 4px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1b8e9f;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* topic sheet with its lessons: scrolls when the list is long */
+      .isheet.itopic {
+        max-height: calc(100% - 96px);
+        overflow-y: auto;
+        scrollbar-width: none;
+      }
+      .ilbox {
+        margin: 18px -20px -28px;
+        padding: 18px 20px 28px;
+        background: #eef2f6;
+      }
+      .ilbox h3 {
+        margin: 0 0 12px;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .ilbox h3 span {
+        font-weight: 400;
+        color: #64748b;
+      }
+      .ilbox ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .ilrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        padding: 12px 16px 12px 12px;
+        border-radius: 14px;
+        background: #fff;
+        text-align: left;
+      }
+      .ilbox .ilrow .lcov {
+        flex: none;
+        width: 100px;
+        height: 64px;
+        margin: 0;
+      }
+      .ilbox .ilrow .lcov em {
+        font-size: 10px;
+      }
+      .ilrow .lcov .lcov-ph {
+        display: none;
+      }
+      .ilrow > span:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .ilrow b {
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 20px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .ilrow > span:last-child > span {
+        font-size: 13px;
+        line-height: 18px;
+        color: #64748b;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       @keyframes up {
         from {
@@ -5647,65 +5993,86 @@
       .stpre .dots button.on {
         background: #94a3b8;
       }
+      /* Plan type (Figma Mobile 640:37097) */
       .mbplan {
-        margin: 24px 24px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 24px 0 0;
         padding: 24px;
-        border-radius: 8px;
-        background: #f1f5f9;
+        border-bottom: 1px solid #cbd5e1;
       }
       .mbplan .hd {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 16px;
-        font-size: 14px;
+        gap: 2px;
+        line-height: 1.2;
+      }
+      .mbplan .hd b {
+        font-size: 12px;
+        font-weight: 700;
+        color: #1e293b;
       }
       .mbplan .hd button {
         display: flex;
         align-items: center;
         gap: 8px;
-        font-size: 14px;
-        color: #1db1bd;
+        min-height: 32px;
+        font-size: 11px;
+        color: #3eced8;
       }
       .mbplan .row {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 16px;
         font-size: 14px;
+        line-height: 1.2;
+        color: #0a0a0a;
+        filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.04));
       }
       .mbplan .card {
         flex: 1;
+        min-width: 0;
         display: flex;
         align-items: center;
-        gap: 10px;
-        height: 40px;
-        padding: 0 16px 0 12px;
+        gap: 16px;
+        padding: 8px 16px;
+        border: 1px solid #e2e8f0;
         border-radius: 8px;
         background: #fff;
-        box-shadow: 0 4px 4px rgba(0, 0, 0, 0.04);
       }
       .mbplan .card .ic {
+        flex: none;
         width: 24px;
         height: 24px;
-        border-radius: 6px;
+        border-radius: 4.8px;
         background: #3eced8;
         display: flex;
         align-items: center;
         justify-content: center;
       }
+      .mbplan .card > b {
+        flex: 1;
+        font-size: 16px;
+        line-height: 1.2;
+      }
       .mbplan .card .pr {
-        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
         font-size: 12px;
         color: #334155;
+        white-space: nowrap;
       }
       .mbplan .card .pr b {
-        font-size: 14px;
+        font-size: 16px;
         color: #0a0a0a;
       }
       .mbplan .cancel {
-        display: block;
-        margin: 16px auto 0;
-        font-size: 12px;
+        align-self: center;
+        font-size: 11px;
+        line-height: 1.2;
         color: #94a3b8;
         text-decoration: underline;
       }
@@ -6159,6 +6526,10 @@
         color: #fff;
         font-size: 12px;
       }
+      .sdacc b.free {
+        background: #e2e8f0; /* Free: slate tag; Plus keeps the teal paid-plan tag */
+        color: #334155;
+      }
       .sdgift {
         margin-top: 10px;
         font-weight: 600;
@@ -6249,6 +6620,188 @@
         grid-template-columns: 1fr 1fr;
         gap: 12px;
         margin-top: 4px;
+      }
+      /* locked tutor (Free plan): greyed out, tag under the role */
+      .tut.tut-lock .tav,
+      .tut.tut-lock .tinfo2 b,
+      .tut.tut-lock .tinfo2 em {
+        opacity: 0.5;
+      }
+      .tut.tut-lock .tinfo2 .ptag {
+        align-self: flex-start;
+      }
+      /* finished Free quiz: one line to the full quiz on Plus */
+      .qup {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 12px 20px;
+        border-radius: 999px;
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        color: #0f172a;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      /* Free plan: paid features carry a slate "Plus" lock tag (as on the web prototype's "Paid plans" tag) */
+      .ptag {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 22px;
+        padding: 0 9px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+      }
+      /* Plus paywall (Free plan): a bottom sheet with the Plus plan, as on the web prototype's one-plan paywall */
+      .pw-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 90;
+        background: rgba(15, 23, 42, 0.45);
+        animation: fade 0.15s;
+      }
+      .pw {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 91;
+        max-height: calc(100% - 48px);
+        overflow-y: auto;
+        padding: 12px 24px calc(24px + env(safe-area-inset-bottom));
+        border-radius: 24px 24px 0 0;
+        background: #fff;
+        box-shadow: 0 -12px 32px rgba(15, 23, 42, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        animation: pw-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @keyframes pw-up {
+        from {
+          transform: translateY(100%);
+        }
+      }
+      .pw-grab {
+        align-self: center;
+        width: 40px;
+        height: 4px;
+        border-radius: 2px;
+        background: #cbd5e1;
+      }
+      .pw-x {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pw-why {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .pw h2 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.2;
+        color: #0f172a;
+      }
+      .pw-card {
+        border: 1.5px solid var(--teal);
+        border-radius: 20px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        background: #fff;
+      }
+      .pw-name {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .pw-name i {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: #3eced8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .pw-price {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        color: #0f172a;
+      }
+      .pw-price b {
+        font-size: 34px;
+        line-height: 1;
+      }
+      .pw-price s {
+        color: #94a3b8;
+        font-size: 15px;
+      }
+      .pw-price span {
+        color: #64748b;
+        font-size: 15px;
+      }
+      .pw-promo {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: -4px 0 0;
+        font-size: 14px;
+        color: #334155;
+      }
+      .pw-promo b {
+        color: #1b8e9f;
+      }
+      .pw ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pw li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        color: #0f172a;
+      }
+      .pw-later {
+        align-self: center;
+        padding: 6px 12px;
+        color: #475569;
+        font-size: 15px;
+        font-weight: 600;
       }
       /* stats */
       .stats {
@@ -6643,7 +7196,7 @@
         position: absolute;
         left: 16px;
         right: 16px;
-        top: calc(50% - 104px);
+        top: calc(50% - 132px);
         z-index: 2;
         margin: 0;
         text-align: center;
@@ -6651,6 +7204,23 @@
         line-height: 32px;
         font-weight: 600;
         color: #0f172a;
+      }
+      /* "Describe the math topic", under the welcome */
+      .stage .ssub {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: calc(50% - 90px);
+        z-index: 2;
+        margin: 0;
+        text-align: center;
+        font-size: 17px;
+        line-height: 1.4;
+        font-weight: 600;
+        color: var(--teal-dd);
+      }
+      .sintro .ssub {
+        animation: nm-intro-bar 0.8s cubic-bezier(0.3, 0.7, 0.4, 1) 0.45s both;
       }
       .sintro .swelcome {
         animation: nm-intro-bar 0.8s cubic-bezier(0.3, 0.7, 0.4, 1) 0.35s both;
@@ -6978,10 +7548,83 @@
           text2:
             'Calculate the total cost to paint the outside of the tank (sides and top) with two coats.',
         },
+        // Questions 2-5 are the rest of the full quiz (Plus); Free stops after question 1
+        {
+          kind: 'mc',
+          diff: 'Easy',
+          text: 'The tank has a radius of 2 m. What is the area of its circular top?',
+          opts: [
+            ['A', '2π m²'],
+            ['B', '4π m²'],
+            ['C', '8π m²'],
+            ['D', '12π m²'],
+          ],
+          right: 'B',
+        },
+        {
+          kind: 'mc',
+          diff: 'Medium',
+          text: 'The tank is 6 m tall with a radius of 2 m. What is the area of its curved side?',
+          opts: [
+            ['A', '12π m²'],
+            ['B', '24π m²'],
+            ['C', '36π m²'],
+            ['D', '48π m²'],
+          ],
+          right: 'B',
+        },
+        {
+          kind: 'mc',
+          diff: 'Medium',
+          text: 'A second tank has a radius of 3 m and a height of 5 m. What is its volume?',
+          opts: [
+            ['A', '15π m³'],
+            ['B', '30π m³'],
+            ['C', '45π m³'],
+            ['D', '90π m³'],
+          ],
+          right: 'C',
+        },
+        {
+          kind: 'mc',
+          diff: 'Hard',
+          text: 'One litre of paint covers 10 m². About how many litres does one coat of 28π m² need?',
+          opts: [
+            ['A', '3 litres'],
+            ['B', '6 litres'],
+            ['C', '9 litres'],
+            ['D', '12 litres'],
+          ],
+          right: 'C',
+        },
       ];
 
       /* ---------- state ---------- */
+      /* Plan (feature fencing, as on the homework-help web prototype):
+         Free = 2 credits a month, 1-question quizzes, Lily only, Lesson resources locked; Plus unlocks them.
+         Starts on Free at every load; saved in localStorage so the homework help page follows the same plan. */
+      const PLAN_KEY = 'neomind.mobile.plan';
+      const PLAN_CREDITS = { free: 2, plus: 5 };
+      const savePlan = (p) => {
+        try {
+          localStorage.setItem(PLAN_KEY, p);
+        } catch (e) {
+          /* storage unavailable */
+        }
+      };
+      savePlan('free'); // every reload starts on Free; the saved plan only tells the homework help page what's unlocked
+      const PLUS_FEATURES = [
+        '5 credits per month',
+        'Full quizzes',
+        'Tutor selection',
+        'Lesson recording',
+        'Class slides',
+        'Sharpen up exercises',
+      ];
       const S = {
+        plan: 'free',
+        credits: PLAN_CREDITS.free,
+        paywall: null, // why the paywall opened: credits | quiz | tutor | res
         scr: 'plan',
         pop: null,
         page: 0,
@@ -7358,6 +8001,33 @@
     <div class="dots" role="tablist"><button class="${S.page === 0 ? 'on' : ''}" aria-label="Document upload" data-a="page0"></button><button class="${S.page === 1 ? 'on' : ''}" aria-label="Calibration step" data-a="page1"></button></div>
   </div>`;
       }
+      const isFree = () => S.plan !== 'plus';
+      const quizList = () => (isFree() ? QUIZ.slice(0, 1) : QUIZ);
+      // the counter always counts the full quiz: Free answers 1 of 5, and the Paid plans tag says the rest need a paid plan
+      const quizCount = (i) =>
+        `<span class="ghost qcount" style="display:flex;align-items:center;justify-content:center;gap:6px">${i} of ${QUIZ.length}${isFree() ? plusTag() : ''}</span>`; // Free: 1-question quizzes
+      const plusTag = () => `<span class="ptag">${ic('lock', 12, '#334155', 2.4)}Paid plans</span>`;
+      // Lesson resources header: on Free it carries the Plus tag and opens the paywall instead of the list
+      const resHead = () =>
+        `<button class="res-h" data-a="res" aria-expanded="${S.res}">${isFree() ? `<span style="display:inline-flex;align-items:center;gap:8px">Lesson resources ${plusTag()}</span>` : 'Lesson resources'} ${ic(S.res ? 'up' : 'down', 24, '#0F172A', 1.8)}</button>`;
+      // Free: the list opens, but each resource is locked and opens the Plus paywall
+      const resList = (html) =>
+        isFree()
+          ? html
+              .replace(
+                /<button( class="off")? data-a="\w+"( aria-disabled="true")?>/g,
+                '<button class="off" data-a="paywall" data-why="res">'
+              )
+              // the disabled icons from the homework help branch (Figma Neomind sp-icon disabled), in the same white circle
+              .replace(
+                /<span class="ri"><img src="\.\/assets\/res-(\w+)\.svg"/g,
+                '<span class="ri dis"><img src="./assets/res-$1-off.svg" class="dis-$1"'
+              )
+              .replace(
+                /<\/span>([^<]+)<\/button>/g,
+                `</span>$1<span class="rlock">${ic('lock', 12, '#334155', 2.4)}</span></button>`
+              )
+          : html;
       function lessonPop(cur, doneK) {
         const top = cur.y + 51;
         if (doneK) {
@@ -7368,18 +8038,18 @@
     <div class="lrow"><div class="art"><img src="${A('card-live.svg')}" alt=""></div>
     <div class="meta"><b>Live lesson</b><div class="bar"><span><i style="width:100%"></i></span>100%</div><div class="mins">${ic('ccheck', 22, '#fff', 1.8)}${dur} minutes</div></div></div>
     <button class="btn-w" data-a="recording">${ic('play', 18, '#0F172A', 1)} Watch recording</button></div>`;
-          const res = `<div class="res${fx('lesson') ? ' cpop2' : ''}" style="top:${top + 228}px"><button class="res-h" data-a="res" aria-expanded="${S.res}">Additional resources ${ic(S.res ? 'up' : 'down', 24, '#0F172A', 1.8)}</button>
-    ${S.res ? `<div class="res-g"><button data-a="recording"><span class="ri"><img src="${A('res-recording.svg')}" alt=""></span>Lesson recording</button><button data-a="slides"><span class="ri"><img src="${A('res-slides.svg')}" alt=""></span>Class slides</button><button data-a="sharpen"><span class="ri"><img src="${A('res-sharpen.svg')}" alt=""></span>Sharpen up</button></div>` : ''}</div>`;
+          const res = `<div class="res${fx('lesson') ? ' cpop2' : ''}" style="top:${top + 228}px">${resHead()}
+    ${S.res ? resList(`<div class="res-g"><button data-a="recording"><span class="ri"><img src="${A('res-recording.svg')}" alt=""></span>Lesson recording</button><button data-a="slides"><span class="ri"><img src="${A('res-slides.svg')}" alt=""></span>Class slides</button><button data-a="sharpen"><span class="ri"><img src="${A('res-sharpen.svg')}" alt=""></span>Sharpen up</button></div>`) : ''}</div>`;
           return card + res;
         }
         const quiz = S.step !== 'live';
         const card = `<div class="lcard${fx('lesson') ? ' cpop' : ''}" style="top:${top}px;--ax:${cur.x - 26}px" role="dialog" aria-label="${quiz ? 'Quiz' : 'Live lesson'}">
     <div class="lrow"><div class="art"><img src="${A(quiz ? 'card-quiz.svg' : 'card-live.svg')}" alt="" style="${quiz ? 'width:100px;height:80px' : ''}"></div>
-    <div class="meta"><b>${quiz ? 'Quiz' : 'Live lesson'}</b><div class="bar"><span><i style="width:${quiz ? (S.quizDone ? 100 : 0) : course().kind || course().cur === 1 ? 0 : 74}%"></i></span>${quiz ? (S.quizDone ? '100%' : '0%') : course().kind || course().cur === 1 ? '0%' : '74%'}</div><div class="mins">${ic('clock', 22, '#fff', 1.8)}${quiz ? QUIZ.length + (QUIZ.length === 1 ? ' question' : ' questions') : (course().kind ? course().lessons[Math.min(roadOf(course()).cur, course().lessons.length) - 1].dur : 32) + ' minutes'}</div></div></div>
+    <div class="meta"><b>${quiz ? 'Quiz' : 'Live lesson'}</b><div class="bar"><span><i style="width:${quiz ? (S.quizDone ? 100 : 0) : course().kind || course().cur === 1 ? 0 : 74}%"></i></span>${quiz ? (S.quizDone ? '100%' : '0%') : course().kind || course().cur === 1 ? '0%' : '74%'}</div><div class="mins">${ic('clock', 22, '#fff', 1.8)}${quiz ? (isFree() ? quizList().length + ' of ' + QUIZ.length + ' questions' : QUIZ.length + ' questions') : (course().kind ? course().lessons[Math.min(roadOf(course()).cur, course().lessons.length) - 1].dur : 32) + ' minutes'}</div></div></div>
     <button class="btn-w" data-a="${quiz ? 'startQuiz' : 'startLive'}">${S.quizDone ? 'Review' : S.step === 'live' ? 'Start' : 'Start quiz'} ${ic('right', 20, '#0F172A', 2)}</button></div>`;
         const resTop = top + 202; // 12px under the 190px lesson card
-        const res = `<div class="res${fx('lesson') ? ' cpop2' : ''}" style="top:${resTop}px"><button class="res-h" data-a="res" aria-expanded="${S.res}">Additional resources ${ic(S.res ? 'up' : 'down', 24, '#0F172A', 1.8)}</button>
-    ${S.res ? `<div class="res-g"><button data-a="recording"><span class="ri"><img src="${A('res-recording.svg')}" alt=""></span>Lesson recording</button><button data-a="slides"><span class="ri"><img src="${A('res-slides.svg')}" alt=""></span>Class slides</button><button class="off" data-a="sharpen" aria-disabled="true"><span class="ri"><img src="${A('res-sharpen.svg')}" alt=""></span>Sharpen up</button></div>` : ''}</div>`;
+        const res = `<div class="res${fx('lesson') ? ' cpop2' : ''}" style="top:${resTop}px">${resHead()}
+    ${S.res ? resList(`<div class="res-g"><button data-a="recording"><span class="ri"><img src="${A('res-recording.svg')}" alt=""></span>Lesson recording</button><button data-a="slides"><span class="ri"><img src="${A('res-slides.svg')}" alt=""></span>Class slides</button><button class="off" data-a="sharpen" aria-disabled="true"><span class="ri"><img src="${A('res-sharpen.svg')}" alt=""></span>Sharpen up</button></div>`) : ''}</div>`;
         return card + res;
       }
       function courseSheet() {
@@ -7448,12 +8118,12 @@
 
       /* ---------- quiz ---------- */
       function quizScreen() {
-        const n = QUIZ.length;
+        const n = quizList().length;
         if (S.quizDone) {
-          return `${statusBar(true)}${titleBar(esc(quizHead()))}<div class="scroll"><div class="qz"><div class="qdone">${confetti(36)}<img class="ban" src="${A('quiz-banner.svg')}" alt="3 of 5 stars"><img src="${A('quiz-great.svg')}" alt="" width="211" height="208"><p>You’ve finished your <b>Quiz ${lnum()}</b><br>${esc(curLessonTitle() || 'Lesson ' + lnum())}</p></div></div></div>
-    <div class="bbar"><span class="ghost" style="display:flex;align-items:center;justify-content:center">${n} of ${n}</span><button class="prim" data-a="toPlan">Study plan ${ic('arrow', 22, '#fff', 2)}</button></div>${menu()}`;
+          return `${statusBar(true)}${titleBar(esc(quizHead()))}<div class="scroll"><div class="qz"><div class="qdone">${confetti(36)}<img class="ban" src="${A('quiz-banner.svg')}" alt="3 of 5 stars"><img src="${A('quiz-great.svg')}" alt="" width="211" height="208"><p>You’ve finished your <b>Quiz ${lnum()}</b><br>${esc(curLessonTitle() || 'Lesson ' + lnum())}</p>${isFree() ? `<button class="qup" data-a="paywall" data-why="quiz">${ic('lock', 18, '#334155', 2.2)}Only 1 question is available on Free</button>` : ''}</div></div></div>
+    <div class="bbar">${quizCount(n)}<button class="prim" data-a="toPlan">Study plan ${ic('arrow', 22, '#fff', 2)}</button></div>${menu()}`;
         }
-        const q = QUIZ[S.qi];
+        const q = quizList()[S.qi];
         const head = `<div class="qh">Question ${String(S.qi + 1).padStart(2, '0')} <span class="diff">${ic('gauge', 18, '#64748B', 1.6)}${q.diff}</span></div>`;
         let body = '';
         if (S.fb) {
@@ -7500,7 +8170,7 @@
         const has = q.kind === 'mc' ? !!S.sel : true;
         const after = S.checked || S.fb;
         const left = after
-          ? `<span class="ghost" style="display:flex;align-items:center;justify-content:center">${S.qi + 1} of ${n}</span>`
+          ? quizCount(S.qi + 1)
           : `<button class="ghost" data-a="skip">Skip</button>`;
         const right = after
           ? `<button class="prim" data-a="next">Next ${ic('arrow', 22, '#fff', 2)}</button>`
@@ -7738,18 +8408,44 @@
     <div class="sdtop"><button class="sdbtn" aria-label="Close settings" data-a="drawerClose">${ic('x', 22, '#0F172A', 1.8)}</button></div>
     <button class="sdme" id="sd-t" data-a="drawerProfile"><span class="pic">${me.img ? `<img src="${A(me.img)}" alt="">` : esc(me.first[0])}</span><span><b>${esc(me.first)} ${esc(me.last)}</b><small>View profile</small></span>${ic('right', 20, '#64748B', 2)}</button>
     <div class="sdscroll">
-      <button class="sdacc" data-a="soon"><span>${email}</span><b>Plus</b>${ic('down', 20, '#334155', 2)}</button>
+      <button class="sdacc" data-a="soon"><span>${email}</span><b${S.plan === 'plus' ? '' : ' class="free"'}>${S.plan === 'plus' ? 'Plus' : 'Free'}</b>${ic('down', 20, '#334155', 2)}</button>
       <button class="sdgift" data-a="soon">${ic('gift', 22, '#1DB1BD', 1.8)}<span>Invite a friend, get free credits</span></button>
       ${group('Account', [
         row('usercog', 'Profile', 'drawerProfile'), // icons as in Figma Neomind Design 16766:5648
-        row('card', 'Plan and billing', 'billingWeb', `Plus ${ic('external', 14, '#64748B', 2)}`),
-        row('ticket', 'Credits', 'soon', '12 left'),
+        row(
+          'card',
+          'Plan and billing',
+          'billingWeb',
+          `${S.plan === 'plus' ? 'Plus' : 'Free'} ${ic('external', 14, '#64748B', 2)}`
+        ),
+        row('ticket', 'Credits', 'credits', `${S.credits} left`),
         row('bell', 'Notifications', 'soon'),
         row('languages', 'Language', 'soon', 'English'),
         row('shield', 'Privacy', 'soon'),
       ])}
       ${group('Support', [row('help', 'Help center', 'soon'), row('logout', 'Log out', 'logout')])}
-    </div></aside>${S.webAsk ? webAskDialog() : ''}`;
+    </div></aside>`;
+      }
+      // Plus paywall: the one plan a Free student can move to (Plus, EARLYMEMBER 1 month off), as on the web prototype
+      const PAYWALL_WHY = {
+        credits: ['ticket', 'Free includes 2 credits a month'],
+        quiz: ['info', 'Free quizzes have 1 question'],
+        tutor: ['lock', 'Kayla and Bert are available on paid plans'],
+        res: ['lock', 'Available on paid plans'],
+        full: ['lock', 'Full course is available on paid plans'],
+        plan: ['repeat', 'You’re on Free'],
+      };
+      function paywall() {
+        const why = PAYWALL_WHY[S.paywall];
+        return `<div class="pw-scrim" data-a="paywallClose"></div><div class="pw" role="dialog" aria-modal="true" aria-labelledby="pw-t">
+    <span class="pw-grab" aria-hidden="true"></span><button class="pw-x" aria-label="Close" data-a="paywallClose">${ic('x', 22, '#0F172A', 1.8)}</button>
+    ${why ? `<span class="pw-why">${ic(why[0], 14, '#334155', 2)}${why[1]}</span>` : ''}
+    <h2 id="pw-t">Learn more with Plus</h2>
+    <div class="pw-card"><div class="pw-name"><i>${ic('award', 18, '#fff', 2)}</i>Plus</div>
+      <div class="pw-price"><b>$9.90</b><span>/mo</span><s>$19.90</s></div>
+      <p class="pw-promo">${ic('gift', 18, '#1B8E9F', 2)}<b>EARLYMEMBER</b> · 1 month off</p>
+      <ul>${PLUS_FEATURES.map((f) => `<li>${ic('check', 18, '#1DB1BD', 2.4)}${f}</li>`).join('')}</ul></div>
+    <button class="nc-p" data-a="getPlus">Get 1-month free</button><button class="pw-later" data-a="paywallClose">Not now</button></div>`;
       }
       // Billing isn't handled in the app: a short notice, then the Neomind website opens in a new tab
       const BILLING_URL = 'https://neomindlearning.com/';
@@ -7831,7 +8527,12 @@
                               : S.scr === 'archive'
                                 ? archiveScreen()
                                 : planScreen();
-        screenEl.innerHTML = html + (S.drawer ? settingsDrawer() : '');
+        // the billing notice renders on its own, so it stays up after the drawer closes
+        screenEl.innerHTML =
+          html +
+          (S.drawer ? settingsDrawer() : '') +
+          (S.webAsk ? webAskDialog() : '') +
+          (S.paywall ? paywall() : '');
         const newBars = [...screenEl.querySelectorAll(BARS)];
         if (
           newBars.length &&
@@ -7843,7 +8544,7 @@
           void screenEl.offsetWidth; // start from the old width so the transition runs
           newBars.forEach((b, i) => (b.style.width = to[i]));
         }
-        // Additional resources always sits 12px under the lesson card, whatever that card's height
+        // Lesson resources always sits 12px under the lesson card, whatever that card's height
         const lc = screenEl.querySelector('.lcard'),
           rs = screenEl.querySelector('.res');
         if (lc && rs) rs.style.top = lc.offsetTop + lc.offsetHeight + 12 + 'px';
@@ -8151,8 +8852,33 @@
         },
         stPick: () => set({ stOpen: !S.stOpen }),
         drawer: () => set({ drawer: true }),
-        billingWeb: () => set({ webAsk: true }),
+        // Plan and billing: the drawer slides away, then the "manage on the web" notice shows
+        billingWeb: () => {
+          const d = app.querySelector('.sd'),
+            sc = app.querySelector('.sd-scrim');
+          if (!d) return set({ drawer: false, webAsk: true });
+          d.classList.add('out');
+          sc.classList.add('out');
+          setTimeout(() => set({ drawer: false, webAsk: true }), 220);
+        },
         webAskClose: () => set({ webAsk: false }),
+        // Credits: on Free the drawer slides away and the Plus paywall opens; on Plus it shows what's left
+        credits: () => {
+          if (!isFree()) return toast(`You have ${S.credits} credits left this month`);
+          const d = app.querySelector('.sd'),
+            sc = app.querySelector('.sd-scrim');
+          if (!d) return set({ drawer: false, paywall: 'credits' });
+          d.classList.add('out');
+          sc.classList.add('out');
+          setTimeout(() => set({ drawer: false, paywall: 'credits' }), 220);
+        },
+        paywall: (el) => set({ paywall: (el && el.dataset.why) || 'credits' }),
+        paywallClose: () => set({ paywall: null }),
+        getPlus: () => {
+          savePlan('plus');
+          set({ paywall: null, plan: 'plus', credits: PLAN_CREDITS.plus });
+          toast(`You're on Plus! You now have ${PLAN_CREDITS.plus} credits`);
+        },
         billingGo: () => {
           window.open(BILLING_URL, '_blank', 'noopener');
           set({ webAsk: false });
@@ -8173,6 +8899,9 @@
         // Log out: back to the welcome screen
         logout: () => {
           S.drawer = false;
+          savePlan('free'); // prototype: logging out starts again on Free
+          S.plan = 'free';
+          S.credits = PLAN_CREDITS.free;
           S.role = 'student';
           ACT.signup();
         },
@@ -8426,13 +9155,13 @@
         tool: (el) => set({ tool: el.dataset.t }),
         clear: () => set({ strokes: [], text: '' }),
         check: () => {
-          const q = QUIZ[S.qi];
+          const q = quizList()[S.qi];
           if (q.kind === 'open') set({ fb: true, seeQ: false });
           else set({ checked: true });
         },
         skip: () => ACT.next(),
         next: () => {
-          if (S.qi + 1 >= QUIZ.length) {
+          if (S.qi + 1 >= quizList().length) {
             clearInterval(tick);
             set({ quizDone: true, step: 'done' });
           } else {

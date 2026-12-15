@@ -70,11 +70,15 @@ const mbSel = (id, label, opts, val, ph) =>
     .join('')}</select>${ic('down', 24, '#0F172A', 1.8)}</span>`;
 const mbField = (label, html) => `<label class="su-field"><span>${label}</span>${html}</label>`;
 
-/* the admin's plan (Figma Mobile 640:37097) */
-const mbPlan = () =>
-  `<div class="mbplan"><div class="hd"><b>Plan type</b><button data-a="soon">${ic('repeat', 18, '#1DB1BD', 1.8)}Change plan</button></div>
-    <div class="row"><div class="card"><span class="ic">${ic('layers', 18, '#fff', 2)}</span><b>Plus</b><span class="pr"><b>$30.00</b> /mo</span></div><label class="mbd-tg"><input type="checkbox" checked><span class="sw" aria-hidden="true"></span>Annual</label></div>
-    <button class="cancel" data-a="soon">Cancel subscription</button></div>`;
+/* Plan type (Figma Mobile 640:37097): shown on the profile, and in the admin's drawer.
+   Annotation "When active the plans": the Plus card, the Annual toggle and Cancel subscription show only on a paid plan;
+   on Free the card says Free and Change plan opens the paywall. */
+const mbPlan = () => {
+  const paid = !isFree();
+  return `<section class="mbplan" aria-label="Plan type"><div class="hd"><b>Plan type</b><button ${paid ? 'data-a="soon"' : 'data-a="paywall" data-why="plan"'}><img src="${A('plan-repeat.svg')}" alt="" width="16" height="16">Change plan</button></div>
+    <div class="row"><div class="card"><span class="ic"><img src="${A('plan-badge.svg')}" alt="" width="24" height="24"></span><b>${paid ? 'Plus' : 'Free'}</b><span class="pr"><b>${paid ? '$9.90' : '$0.00'}</b> /mo</span></div>${paid ? `<label class="mbd-tg"><input type="checkbox" checked><span class="sw" aria-hidden="true"></span>Annual</label>` : ''}</div>
+    ${paid ? '<button class="cancel" data-a="mbCancelPlan">Cancel subscription</button>' : ''}</section>`;
+};
 // self: a student looking at their own details (no close, no permissions, nothing else to slide in from)
 function mbDrawer(m, self) {
   const inp = (id, val, ph, type = 'text') =>
@@ -111,7 +115,7 @@ function mbDrawer(m, self) {
       ${mbField(m.admin ? 'Email' : 'Student email', inp('mb-email', m.email, 'email@example.com', 'email'))}
       ${mbField('Password', `<span class="su-pass"><input id="mb-pass" type="${S.mbShow ? 'text' : 'password'}" placeholder="password"><button type="button" data-a="mbEye" aria-label="${S.mbShow ? 'Hide password' : 'Show password'}">${ic(S.mbShow ? 'eye' : 'eyeoff', 16, '#0A0A0A', 1.8)}</button></span>`)}
     </div>
-    ${self ? '' : m.admin ? mbPlan() : `<div class="mbd-perm" role="group" aria-label="User permissions"><span>User permissions</span>${perms}</div>`}
+    ${self || m.admin ? mbPlan() : `<div class="mbd-perm" role="group" aria-label="User permissions"><span>User permissions</span>${perms}</div>`}
     <p class="mbd-del">To permanently remove your data, <button data-a="soon">delete this account</button></p>
     </div>
     <div class="mbd-save"><button class="su-btn" data-a="mbSave">${ic('save', 24, '#fff', 1.8)}Save changes</button></div>
@@ -152,6 +156,14 @@ Object.assign(ACT, {
     setTimeout(() => document.getElementById('mb-first')?.focus({ preventScroll: true }), 320);
   },
   mbClose: () => set({ mbOpen: null }),
+  // prototype: cancelling goes back to Free
+  mbCancelPlan: () => {
+    savePlan('free');
+    set({ plan: 'free', credits: PLAN_CREDITS.free });
+    const d = app.querySelector('.mbd');
+    if (d) d.style.animation = 'none'; // no second slide-in
+    toast('Subscription cancelled. You’re on Free now');
+  },
   mbEye: () => {
     const keep = {};
     app.querySelectorAll('.mbd input, .mbd select').forEach((x) => {
